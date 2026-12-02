@@ -4,7 +4,7 @@
  * Basado en la Traducción del Nuevo Mundo de las Santas Escrituras (TNM)
  */
 
-import { BIBLE_BOOKS, getVerseCount, lookupVerseText, getJwOrgLookupUrl } from './bible-data.js';
+import { BIBLE_BOOKS, getVerseCount, lookupVerseText, fetchVerseTextAsync, getJwOrgLookupUrl } from './bible-data.js';
 import { ICONS } from './icons.js';
 
 export class BiblePickerModal {
@@ -17,6 +17,9 @@ export class BiblePickerModal {
     this.verseRangeStart = null;
     this.lastPreviewCitation = '';
     this.userEditedPreview = false;
+    this.previewRequestSeq = 0;
+    this.currentSource = 'TNM';
+    this.pendingFetchPromise = null;
     
     this.initDOM();
     this.bindEvents();
@@ -129,13 +132,13 @@ export class BiblePickerModal {
               <div class="verse-preview-card-clean">
                 <div class="preview-card-top">
                   <span class="preview-ref-label" id="clean-preview-citation">Mateo 24:14</span>
-                  <span class="preview-tnm-tag">TNM · JW.ORG</span>
+                  <span class="preview-tnm-tag" id="preview-source-tag">TNM · JW.ORG</span>
                 </div>
                 <div class="preview-offline-hint hidden" id="preview-offline-hint">
-                  <span>Texto no precargado offline para esta cita. Puedes escribirlo abajo o insertarla como referencia compacta.</span>
-                  <a href="#" id="preview-jw-link" class="preview-jw-link" target="_blank" rel="noopener noreferrer">Leer en JW.ORG ↗</a>
+                  <span id="preview-hint-msg">Sin conexión para descargar este versículo; puedes escribirlo abajo.</span>
+                  <a href="#" id="preview-jw-link" class="preview-jw-link" target="_blank" rel="noopener noreferrer">Ver en JW.ORG ↗</a>
                 </div>
-                <textarea id="clean-preview-text" placeholder="Texto de la cita bíblica o idea clave (opcional)..." rows="2"></textarea>
+                <textarea id="clean-preview-text" placeholder="Cargando texto bíblico..." rows="2"></textarea>
               </div>
 
             </div>
@@ -163,8 +166,11 @@ export class BiblePickerModal {
     this.verseInput = modal.querySelector('#clean-verse-input');
     this.previewCitation = modal.querySelector('#clean-preview-citation');
     this.previewText = modal.querySelector('#clean-preview-text');
+    this.previewSourceTag = modal.querySelector('#preview-source-tag');
     this.previewOfflineHint = modal.querySelector('#preview-offline-hint');
+    this.previewHintMsg = modal.querySelector('#preview-hint-msg');
     this.previewJwLink = modal.querySelector('#preview-jw-link');
+    this.confirmBtn = modal.querySelector('#btn-confirm-insert');
     this.subtitleEl = modal.querySelector('#picker-progress-subtitle');
 
     this.renderBooks();
@@ -476,32 +482,92 @@ export class BiblePickerModal {
       this.lastPreviewCitation = citation;
     }
 
-    const preloaded = lookupVerseText(this.selectedBook.name, this.selectedChapter, this.selectedVerse);
-
-    if (!this.userEditedPreview) {
-      this.previewText.value = preloaded || '';
-    }
-
-    if (this.previewOfflineHint) {
-      this.previewOfflineHint.classList.toggle('hidden', Boolean(preloaded));
-    }
-
     if (this.previewJwLink) {
       this.previewJwLink.href = getJwOrgLookupUrl(this.selectedBook.id, this.selectedChapter, this.selectedVerse);
     }
 
-    this.previewText.placeholder = preloaded
-      ? ''
-      : `Opcional: escribe o pega aquí ${citation} (TNM)...`;
+    const preloaded = lookupVerseText(this.selectedBook.name, this.selectedChapter, this.selectedVerse);
+    if (preloaded) {
+      this.pendingFetchPromise = null;
+      this.currentSource = 'TNM';
+      if (this.previewSourceTag) this.previewSourceTag.textContent = 'TNM · JW.ORG';
+      if (this.previewOfflineHint) this.previewOfflineHint.classList.add('hidden');
+      if (!this.userEditedPreview) {
+        this.previewText.value = preloaded;
+      }
+      this.resizePreviewTextarea();
+      return;
+    }
 
-    this.previewText.style.height = 'auto';
-    this.previewText.style.height = `${Math.max(this.previewText.scrollHeight, 44)}px`;
+    const reqSeq = ++this.previewRequestSeq;
+    if (!this.userEditedPreview) {
+      this.previewText.value = '';
+      this.previewText.placeholder = `Buscando texto de ${citation}...`;
+    }
+    if (this.previewSourceTag) this.previewSourceTag.textContent = 'Cargando...';
+    if (this.previewOfflineHint) this.previewOfflineHint.classList.add('hidden');
+    this.resizePreviewTextarea();
+
+    const bookSnap = this.selectedBook;
+    const chapSnap = this.selectedChapter;
+    const verseSnap = this.selectedVerse;
+
+    const promise = fetchVerseTextAsync(bookSnap, chapSnap, verseSnap).then((res) => {
+      if (reqSeq !== this.previewRequestSeq) return res;
+      this.pendingFetchPromise = null;
+      this.currentSource = res.source || 'TNM';
+
+      if (res.text) {
+        if (!this.userEditedPreview) {
+          this.previewText.value = res.text;
+        }
+        if (this.previewSourceTag) {
+          this.previewSourceTag.textContent = res.source === 'TNM' ? 'TNM · JW.ORG' : 'RV1960 · Texto';
+        }
+        if (this.previewOfflineHint) this.previewOfflineHint.classList.add('hidden');
+      } else {
+        if (this.previewSourceTag) this.previewSourceTag.textContent = 'TNM · JW.ORG';
+        this.previewText.placeholder = `Escribe o pega el texto de ${citation}...`;
+        if (this.previewHintMsg) {
+          this.previewHintMsg.textContent = res.offline
+            ? 'Sin conexión para descargar este versículo; puedes escribirlo abajo.'
+            : 'No se encontró texto automático; puedes escribirlo abajo.';
+        }
+        if (this.previewOfflineHint) this.previewOfflineHint.classList.remove('hidden');
+      }
+
+      this.resizePreviewTextarea();
+      return res;
+    });
+
+    this.pendingFetchPromise = promise;
   }
 
-  triggerInsert() {
+  resizePreviewTextarea() {
+    if (!this.previewText) return;
+    this.previewText.style.height = 'auto';
+    this.previewText.style.height = `${Math.max(this.previewText.scrollHeight, 48)}px`;
+  }
+
+  async triggerInsert() {
     if (!this.selectedBook) {
       alert('Por favor selecciona un libro.');
       return;
+    }
+
+    if (this.pendingFetchPromise && !this.userEditedPreview && !this.previewText.value.trim()) {
+      if (this.confirmBtn) {
+        this.confirmBtn.disabled = true;
+        this.confirmBtn.textContent = 'Cargando versículo...';
+      }
+      try {
+        await this.pendingFetchPromise;
+      } finally {
+        if (this.confirmBtn) {
+          this.confirmBtn.disabled = false;
+          this.confirmBtn.innerHTML = `<span>${ICONS.check(16)}</span> Insertar Texto en el Apunte`;
+        }
+      }
     }
 
     const citation = `${this.selectedBook.name} ${this.selectedChapter}:${this.selectedVerse}`;
@@ -512,7 +578,8 @@ export class BiblePickerModal {
       chapter: this.selectedChapter,
       verses: this.selectedVerse,
       citation,
-      text: quoteText
+      text: quoteText,
+      source: this.currentSource || 'TNM'
     });
 
     this.hide();

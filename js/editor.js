@@ -502,12 +502,14 @@ export class NoteEditor {
     this.showToast(`Texto base asignado: ${citation}`);
   }
 
-  buildQuoteCardElement({ citation, text = '', collapsed = false }) {
+  buildQuoteCardElement({ citation, text = '', source = 'TNM', collapsed = false }) {
     const cleanText = (text || '').trim();
     const isCollapsed = collapsed || !cleanText;
+    const sourceLabel = source || 'TNM';
     const quoteCard = document.createElement('div');
     quoteCard.className = 'bible-quote-card';
     quoteCard.setAttribute('data-ref', citation);
+    quoteCard.setAttribute('data-source', sourceLabel);
     quoteCard.setAttribute('data-collapsed', isCollapsed ? 'true' : 'false');
     quoteCard.setAttribute('contenteditable', 'false');
     quoteCard.innerHTML = `
@@ -515,7 +517,7 @@ export class NoteEditor {
         <button type="button" class="quote-ref-btn" title="Toca para mostrar u ocultar el texto">
           ${ICONS.book(14)}
           <span class="quote-ref-text">${citation}</span>
-          <span class="quote-source-inline">· TNM</span>
+          <span class="quote-source-inline">· ${sourceLabel}</span>
         </button>
         <div class="quote-actions">
           <button type="button" class="btn-toggle-quote" aria-label="Expandir o colapsar texto bíblico" title="Expandir / colapsar">
@@ -586,13 +588,13 @@ export class NoteEditor {
   /**
    * Inserta un texto bíblico secundario dentro de la Sección 3 (Desarrollo)
    */
-  insertScripture({ citation, text, style = 'quote' }) {
+  insertScripture({ citation, text, source = 'TNM', style = 'quote' }) {
     this.contentArea.focus();
     this.restoreSelection();
     this.ensureSafeTopLevelRange();
 
     if (style === 'quote') {
-      const quoteCard = this.buildQuoteCardElement({ citation, text, collapsed: !text });
+      const quoteCard = this.buildQuoteCardElement({ citation, text, source, collapsed: !text });
       this.insertNodeAtCursor(quoteCard);
 
       const p = document.createElement('p');

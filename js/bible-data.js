@@ -270,6 +270,175 @@ export function getJwOrgLookupUrl(bookId, chapter, verseSpec) {
   return `https://www.jw.org/finder?wtlocale=S&prefer=lang&bible=${b}${c}${v}&pub=nwtsty`;
 }
 
+const CHAPTER_CACHE_KEY = 'teonotas_bible_chapters_v1';
+const MAX_CACHED_CHAPTERS = 45;
+const memoryChapterCache = new Map();
+const pendingChapterFetches = new Map();
+
+function cleanBibleHtmlText(raw) {
+  if (!raw) return '';
+  return String(raw)
+    .replace(/<S>[\s\S]*?<\/S>/gi, '')
+    .replace(/<sup>[\s\S]*?<\/sup>/gi, '')
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&quot;/gi, '"')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function parseVerseSpec(verseSpec) {
+  const result = [];
+  const seen = new Set();
+  const parts = String(verseSpec || '1').split(',');
+  for (const part of parts) {
+    const trimmed = part.trim();
+    const rangeMatch = trimmed.match(/^(\d+)\s*-\s*(\d+)$/);
+    if (rangeMatch) {
+      const start = parseInt(rangeMatch[1], 10);
+      const end = parseInt(rangeMatch[2], 10);
+      if (!isNaN(start) && !isNaN(end) && end >= start && end - start <= 200) {
+        for (let v = start; v <= end; v++) {
+          if (!seen.has(v)) {
+            seen.add(v);
+            result.push(v);
+          }
+        }
+      }
+    } else {
+      const single = parseInt(trimmed, 10);
+      if (!isNaN(single) && single > 0 && !seen.has(single)) {
+        seen.add(single);
+        result.push(single);
+      }
+    }
+  }
+  return result.length > 0 ? result : [1];
+}
+
+function readChapterFromCache(cacheKey) {
+  if (memoryChapterCache.has(cacheKey)) {
+    return memoryChapterCache.get(cacheKey);
+  }
+  try {
+    if (typeof localStorage === 'undefined') return null;
+    const raw = localStorage.getItem(CHAPTER_CACHE_KEY);
+    if (!raw) return null;
+    const store = JSON.parse(raw);
+    if (store && store[cacheKey]) {
+      memoryChapterCache.set(cacheKey, store[cacheKey]);
+      return store[cacheKey];
+    }
+  } catch (e) {
+    // Ignorar error de lectura
+  }
+  return null;
+}
+
+function writeChapterToCache(cacheKey, verseMap) {
+  memoryChapterCache.set(cacheKey, verseMap);
+  try {
+    if (typeof localStorage === 'undefined') return;
+    const raw = localStorage.getItem(CHAPTER_CACHE_KEY);
+    const store = raw ? JSON.parse(raw) : {};
+    delete store[cacheKey];
+    store[cacheKey] = verseMap;
+
+    const keys = Object.keys(store);
+    while (keys.length > MAX_CACHED_CHAPTERS) {
+      const oldest = keys.shift();
+      delete store[oldest];
+    }
+    localStorage.setItem(CHAPTER_CACHE_KEY, JSON.stringify(store));
+  } catch (e) {
+    // Ignorar si localStorage está lleno
+  }
+}
+
+function formatVersesFromMap(verseMap, verseNums) {
+  if (!verseMap) return '';
+  const selected = verseNums
+    .map(n => ({ num: n, text: verseMap[n] }))
+    .filter(item => Boolean(item.text));
+  if (selected.length === 0) return '';
+  if (selected.length <= 2) {
+    return selected.map(s => s.text).join(' ');
+  }
+  return selected.map(s => `${s.num} ${s.text}`).join(' ');
+}
+
+/**
+ * Obtiene el texto bíblico completo para cualquier cita:
+ * 1) Revisa primero textos exactos precargados de la TNM (offline).
+ * 2) Revisa caché local de capítulos ya consultados.
+ * 3) Descarga automáticamente el capítulo en español (RV1960 vía bolls.life) y lo guarda en caché.
+ */
+export async function fetchVerseTextAsync(book, chapter, verseSpec) {
+  if (!book || !chapter) return { text: '', source: 'TNM', offline: false };
+
+  const preloaded = lookupVerseText(book.name, chapter, verseSpec);
+  if (preloaded) {
+    return { text: preloaded, source: 'TNM', offline: false };
+  }
+
+  const verseNums = parseVerseSpec(verseSpec);
+  const cacheKey = `${book.id}:${chapter}`;
+
+  const cachedMap = readChapterFromCache(cacheKey);
+  if (cachedMap) {
+    const cachedText = formatVersesFromMap(cachedMap, verseNums);
+    if (cachedText) {
+      return { text: cachedText, source: 'RV1960', offline: false };
+    }
+  }
+
+  try {
+    let fetchPromise = pendingChapterFetches.get(cacheKey);
+    if (!fetchPromise) {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 6500) : null;
+
+      fetchPromise = fetch(`https://bolls.life/get-text/RV1960/${book.id}/${chapter}/`, {
+        signal: controller ? controller.signal : undefined
+      })
+        .then(res => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then(list => {
+          const map = {};
+          if (Array.isArray(list)) {
+            list.forEach(item => {
+              if (item && item.verse && item.text) {
+                map[item.verse] = cleanBibleHtmlText(item.text);
+              }
+            });
+          }
+          if (Object.keys(map).length > 0) {
+            writeChapterToCache(cacheKey, map);
+          }
+          return map;
+        })
+        .finally(() => {
+          if (timer) clearTimeout(timer);
+          pendingChapterFetches.delete(cacheKey);
+        });
+
+      pendingChapterFetches.set(cacheKey, fetchPromise);
+    }
+
+    const verseMap = await fetchPromise;
+    const text = formatVersesFromMap(verseMap, verseNums);
+    return { text, source: text ? 'RV1960' : 'TNM', offline: false };
+  } catch (err) {
+    return { text: '', source: 'TNM', offline: true };
+  }
+}
+
 export function findBook(query) {
   if (!query) return null;
   const clean = query.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");

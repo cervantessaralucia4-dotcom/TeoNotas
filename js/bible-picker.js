@@ -4,7 +4,7 @@
  * Basado en la Traducción del Nuevo Mundo de las Santas Escrituras (TNM)
  */
 
-import { BIBLE_BOOKS, getVerseCount, POPULAR_VERSES, findBook } from './bible-data.js';
+import { BIBLE_BOOKS, getVerseCount, lookupVerseText, getJwOrgLookupUrl } from './bible-data.js';
 import { ICONS } from './icons.js';
 
 export class BiblePickerModal {
@@ -15,6 +15,8 @@ export class BiblePickerModal {
     this.selectedVerse = '1';
     this.currentTestament = 'ALL';
     this.verseRangeStart = null;
+    this.lastPreviewCitation = '';
+    this.userEditedPreview = false;
     
     this.initDOM();
     this.bindEvents();
@@ -129,7 +131,11 @@ export class BiblePickerModal {
                   <span class="preview-ref-label" id="clean-preview-citation">Mateo 24:14</span>
                   <span class="preview-tnm-tag">TNM · JW.ORG</span>
                 </div>
-                <textarea id="clean-preview-text" placeholder="Texto de la cita bíblica o nota..." rows="2"></textarea>
+                <div class="preview-offline-hint hidden" id="preview-offline-hint">
+                  <span>Texto no precargado offline para esta cita. Puedes escribirlo abajo o insertarla como referencia compacta.</span>
+                  <a href="#" id="preview-jw-link" class="preview-jw-link" target="_blank" rel="noopener noreferrer">Leer en JW.ORG ↗</a>
+                </div>
+                <textarea id="clean-preview-text" placeholder="Texto de la cita bíblica o idea clave (opcional)..." rows="2"></textarea>
               </div>
 
             </div>
@@ -157,6 +163,8 @@ export class BiblePickerModal {
     this.verseInput = modal.querySelector('#clean-verse-input');
     this.previewCitation = modal.querySelector('#clean-preview-citation');
     this.previewText = modal.querySelector('#clean-preview-text');
+    this.previewOfflineHint = modal.querySelector('#preview-offline-hint');
+    this.previewJwLink = modal.querySelector('#preview-jw-link');
     this.subtitleEl = modal.querySelector('#picker-progress-subtitle');
 
     this.renderBooks();
@@ -202,6 +210,7 @@ export class BiblePickerModal {
 
     if (this.previewText) {
       this.previewText.addEventListener('input', () => {
+        this.userEditedPreview = true;
         this.previewText.style.height = 'auto';
         this.previewText.style.height = `${Math.max(this.previewText.scrollHeight, 44)}px`;
       });
@@ -291,7 +300,9 @@ export class BiblePickerModal {
 
     if (stepNumber === 1) {
       this.subtitleEl.textContent = 'Paso 1: Selecciona un libro de la Biblia';
-      this.bookSearchInput.focus();
+      if (window.innerWidth > 768) {
+        this.bookSearchInput.focus();
+      }
     } else if (stepNumber === 2 && this.selectedBook) {
       this.subtitleEl.textContent = `${this.selectedBook.name} › Paso 2: Selecciona el capítulo (1 al ${this.selectedBook.chapters})`;
       this.modalEl.querySelector('#selected-book-heading').textContent = `${this.selectedBook.name} (${this.selectedBook.chapters} caps.)`;
@@ -453,19 +464,38 @@ export class BiblePickerModal {
   updatePreview() {
     if (!this.selectedBook) {
       this.previewCitation.textContent = 'Ninguna seleccionada';
+      if (this.previewOfflineHint) this.previewOfflineHint.classList.add('hidden');
       return;
     }
 
     const citation = `${this.selectedBook.name} ${this.selectedChapter}:${this.selectedVerse}`;
     this.previewCitation.textContent = citation;
 
-    // Buscar si tenemos el texto en populares de la TNM
-    if (POPULAR_VERSES[citation]) {
-      this.previewText.value = POPULAR_VERSES[citation];
-    } else {
-      // Si no está precargado, dejamos el campo listo para escribir o consultar
-      this.previewText.placeholder = `Texto de ${citation} (Traducción del Nuevo Mundo)...`;
+    if (citation !== this.lastPreviewCitation) {
+      this.userEditedPreview = false;
+      this.lastPreviewCitation = citation;
     }
+
+    const preloaded = lookupVerseText(this.selectedBook.name, this.selectedChapter, this.selectedVerse);
+
+    if (!this.userEditedPreview) {
+      this.previewText.value = preloaded || '';
+    }
+
+    if (this.previewOfflineHint) {
+      this.previewOfflineHint.classList.toggle('hidden', Boolean(preloaded));
+    }
+
+    if (this.previewJwLink) {
+      this.previewJwLink.href = getJwOrgLookupUrl(this.selectedBook.id, this.selectedChapter, this.selectedVerse);
+    }
+
+    this.previewText.placeholder = preloaded
+      ? ''
+      : `Opcional: escribe o pega aquí ${citation} (TNM)...`;
+
+    this.previewText.style.height = 'auto';
+    this.previewText.style.height = `${Math.max(this.previewText.scrollHeight, 44)}px`;
   }
 
   triggerInsert() {
@@ -489,6 +519,8 @@ export class BiblePickerModal {
   }
 
   show(initialBook = null) {
+    this.userEditedPreview = false;
+    this.lastPreviewCitation = '';
     this.modalEl.classList.remove('hidden');
     if (!this.selectedBook) {
       this.selectBook(initialBook || BIBLE_BOOKS[39]); // Mateo por defecto

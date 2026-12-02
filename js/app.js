@@ -31,12 +31,14 @@ class App {
 
   init() {
     this.settings = StorageService.getSettings();
-    this.applyTheme(this.settings.theme || 'dark');
+    this.applyTheme(this.settings.theme || 'sepia');
     this.applyFontPreferences(this.settings.fontSize || '16px', this.settings.fontFamily || 'roboto');
 
     this.initEditorAndPicker();
     this.bindDOMEvents();
     this.initSectionNav();
+    this.initToolbarPlacement();
+    this.initMobileViewport();
     
     // Cargar notas (sin información predeterminada de ejemplo)
     const notes = StorageService.getNotes();
@@ -47,6 +49,7 @@ class App {
 
     this.renderNotesList();
     this.updateGlobalStats();
+    this.updateHeaderContextTitle();
 
     // Inicializar experiencia de usuario, onboarding y pantalla splash
     this.initUserAndSplash();
@@ -69,6 +72,7 @@ class App {
       onNoteSaved: (savedNote) => {
         this.renderNotesList();
         this.updateGlobalStats();
+        this.updateHeaderContextTitle();
       },
       onScripturesUpdated: (scriptures) => {
         this.renderNotesList();
@@ -105,28 +109,31 @@ class App {
       if (e.target === guideModal) guideModal.classList.add('hidden');
     });
 
-    // Controles de Tipografía
+    // Controles de Tipografía (Desktop & Móvil)
     const btnFontDecrease = document.getElementById('btn-font-decrease');
     const btnFontIncrease = document.getElementById('btn-font-increase');
     const fontFamilySelect = document.getElementById('font-family-select');
+    const btnMobileFontDec = document.getElementById('btn-mobile-font-dec');
+    const btnMobileFontInc = document.getElementById('btn-mobile-font-inc');
+    const mobileFontFamilySelect = document.getElementById('mobile-font-family-select');
 
-    if (btnFontDecrease) {
-      btnFontDecrease.addEventListener('click', () => {
-        if (this.currentFontSize > 13) {
-          this.currentFontSize -= 1;
-          this.updateFontSize();
-        }
-      });
-    }
+    const decreaseFont = () => {
+      if (this.currentFontSize > 13) {
+        this.currentFontSize -= 1;
+        this.updateFontSize();
+      }
+    };
+    const increaseFont = () => {
+      if (this.currentFontSize < 24) {
+        this.currentFontSize += 1;
+        this.updateFontSize();
+      }
+    };
 
-    if (btnFontIncrease) {
-      btnFontIncrease.addEventListener('click', () => {
-        if (this.currentFontSize < 24) {
-          this.currentFontSize += 1;
-          this.updateFontSize();
-        }
-      });
-    }
+    btnFontDecrease?.addEventListener('click', decreaseFont);
+    btnMobileFontDec?.addEventListener('click', decreaseFont);
+    btnFontIncrease?.addEventListener('click', increaseFont);
+    btnMobileFontInc?.addEventListener('click', increaseFont);
 
     if (fontFamilySelect) {
       fontFamilySelect.value = this.settings.fontFamily || 'roboto';
@@ -134,6 +141,73 @@ class App {
         this.setFontFamily(e.target.value);
       });
     }
+    if (mobileFontFamilySelect) {
+      mobileFontFamilySelect.value = this.settings.fontFamily || 'roboto';
+      mobileFontFamilySelect.addEventListener('change', (e) => {
+        this.setFontFamily(e.target.value);
+      });
+    }
+
+    // Menú Rápido Móvil ("⋯")
+    const mobileMoreModal = document.getElementById('mobile-more-modal');
+    document.getElementById('btn-mobile-more-menu')?.addEventListener('click', () => {
+      this.openMobileMoreModal();
+    });
+    document.getElementById('btn-close-mobile-more')?.addEventListener('click', () => {
+      this.closeMobileMoreModal();
+    });
+    mobileMoreModal?.addEventListener('click', (e) => {
+      if (e.target === mobileMoreModal) this.closeMobileMoreModal();
+    });
+
+    document.getElementById('btn-more-search')?.addEventListener('click', () => {
+      this.closeMobileMoreModal();
+      const drawer = document.getElementById('mobile-search-bar-drawer');
+      drawer?.classList.remove('hidden');
+      setTimeout(() => document.getElementById('mobile-search-notes-input')?.focus(), 120);
+    });
+
+    document.getElementById('btn-more-profile')?.addEventListener('click', () => {
+      this.closeMobileMoreModal();
+      this.openEditNameModal();
+    });
+
+    document.getElementById('btn-more-focus')?.addEventListener('click', () => {
+      this.toggleFocusMode();
+      this.closeMobileMoreModal();
+    });
+
+    document.getElementById('btn-more-guide')?.addEventListener('click', () => {
+      this.closeMobileMoreModal();
+      guideModal?.classList.remove('hidden');
+    });
+
+    document.querySelectorAll('.more-seg-btn[data-mobile-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const theme = btn.dataset.mobileTheme;
+        this.applyTheme(theme);
+        this.settings.theme = theme;
+        StorageService.saveSettings(this.settings);
+      });
+    });
+
+    document.getElementById('btn-more-pdf')?.addEventListener('click', () => {
+      this.closeMobileMoreModal();
+      this.printCurrentNote();
+    });
+
+    document.getElementById('btn-more-options')?.addEventListener('click', () => {
+      this.closeMobileMoreModal();
+      this.openNoteOptionsModal();
+    });
+
+    document.getElementById('btn-step-pdf')?.addEventListener('click', () => {
+      this.printCurrentNote();
+    });
+
+    document.getElementById('btn-step-options')?.addEventListener('click', () => {
+      this.openNoteOptionsModal();
+    });
 
     // Botón Nueva Nota Directo (Creación Instantánea)
     document.getElementById('btn-new-note')?.addEventListener('click', (e) => {
@@ -360,12 +434,8 @@ class App {
 
     // Modo Pantalla Completa / Enfoque
     const btnFullscreen = document.getElementById('btn-toggle-fullscreen');
-    btnFullscreen.addEventListener('click', () => {
-      document.body.classList.toggle('focus-mode');
-      const isFocus = document.body.classList.contains('focus-mode');
-      btnFullscreen.innerHTML = isFocus 
-        ? `<span>${ICONS.minimize(15)} Salir Enfoque</span>` 
-        : `<span>${ICONS.focus(15)} Enfoque</span>`;
+    btnFullscreen?.addEventListener('click', () => {
+      this.toggleFocusMode();
     });
 
     // Menú móvil / Hamburguesa
@@ -492,11 +562,15 @@ class App {
     const parsed = parseInt(fontSizeStr, 10);
     this.currentFontSize = isNaN(parsed) ? 16 : parsed;
     document.documentElement.style.setProperty('--font-size-base', `${this.currentFontSize}px`);
+    const mobileLabel = document.getElementById('mobile-font-size-label');
+    if (mobileLabel) mobileLabel.textContent = `${this.currentFontSize} px`;
     this.setFontFamily(fontFamily || 'roboto');
   }
 
   updateFontSize() {
     document.documentElement.style.setProperty('--font-size-base', `${this.currentFontSize}px`);
+    const mobileLabel = document.getElementById('mobile-font-size-label');
+    if (mobileLabel) mobileLabel.textContent = `${this.currentFontSize} px`;
     this.settings.fontSize = `${this.currentFontSize}px`;
     StorageService.saveSettings(this.settings);
     this.editor.showToast(`Tamaño de letra: ${this.currentFontSize}px`);
@@ -511,8 +585,139 @@ class App {
     } else {
       document.body.classList.add('font-roboto');
     }
+    const desktopSelect = document.getElementById('font-family-select');
+    const mobileSelect = document.getElementById('mobile-font-family-select');
+    if (desktopSelect && desktopSelect.value !== family) desktopSelect.value = family;
+    if (mobileSelect && mobileSelect.value !== family) mobileSelect.value = family;
     this.settings.fontFamily = family;
     StorageService.saveSettings(this.settings);
+  }
+
+  toggleFocusMode() {
+    document.body.classList.toggle('focus-mode');
+    const isFocus = document.body.classList.contains('focus-mode');
+    const btnFullscreen = document.getElementById('btn-toggle-fullscreen');
+    if (btnFullscreen) {
+      btnFullscreen.innerHTML = isFocus
+        ? `<span>${ICONS.minimize(15)} Salir Enfoque</span>`
+        : `<span>${ICONS.focus(15)} Enfoque</span>`;
+    }
+    const mobileFocusLabel = document.getElementById('mobile-more-focus-label');
+    const mobileFocusBtn = document.getElementById('btn-more-focus');
+    if (mobileFocusLabel) mobileFocusLabel.textContent = isFocus ? 'Salir Enfoque' : 'Modo Enfoque';
+    mobileFocusBtn?.classList.toggle('active', isFocus);
+    this.editor.showToast(isFocus ? 'Modo Enfoque activado' : 'Modo normal restaurado');
+  }
+
+  openMobileMoreModal() {
+    const modal = document.getElementById('mobile-more-modal');
+    if (!modal) return;
+    const savedName = StorageService.getUserName() || 'Usuario';
+    const userLabel = document.getElementById('mobile-more-user-name');
+    if (userLabel) userLabel.textContent = savedName;
+
+    const noteActionsBlock = document.getElementById('more-current-note-actions');
+    if (noteActionsBlock) {
+      noteActionsBlock.style.display = this.activeNoteId ? 'flex' : 'none';
+    }
+    modal.classList.remove('hidden');
+  }
+
+  closeMobileMoreModal() {
+    document.getElementById('mobile-more-modal')?.classList.add('hidden');
+  }
+
+  initToolbarPlacement() {
+    const toolbar = document.getElementById('editor-formatting-toolbar');
+    const desktopSlot = document.getElementById('editor-toolbar-slot');
+    const editorView = document.getElementById('editor-view');
+    const tray = editorView?.querySelector('.meeting-scriptures-tray');
+    if (!toolbar || !desktopSlot || !editorView) return;
+
+    const mq = window.matchMedia('(max-width: 768px)');
+    const sync = () => {
+      if (mq.matches) {
+        if (toolbar.parentElement !== editorView) {
+          editorView.insertBefore(toolbar, tray || null);
+        }
+      } else {
+        if (toolbar.parentElement !== desktopSlot) {
+          desktopSlot.appendChild(toolbar);
+        }
+      }
+    };
+
+    sync();
+    if (mq.addEventListener) mq.addEventListener('change', sync);
+    else mq.addListener(sync);
+  }
+
+  initMobileViewport() {
+    let baseInnerHeight = window.innerHeight;
+    let blurTimer = null;
+
+    const updateViewport = () => {
+      const isMobile = window.innerWidth <= 768;
+      const vv = window.visualViewport;
+      const currentH = vv ? vv.height : window.innerHeight;
+      const offsetTop = vv ? vv.offsetTop : 0;
+
+      if (window.innerHeight > baseInnerHeight) {
+        baseInnerHeight = window.innerHeight;
+      }
+
+      document.documentElement.style.setProperty('--vv-height', `${currentH}px`);
+      document.documentElement.style.setProperty('--vv-offset-top', `${offsetTop}px`);
+
+      const activeEl = document.activeElement;
+      const isEditingInEditor = Boolean(
+        activeEl &&
+        activeEl.closest('#editor-view') &&
+        (activeEl.isContentEditable || ['INPUT', 'TEXTAREA'].includes(activeEl.tagName))
+      );
+      const shrunk = (baseInnerHeight - currentH) > 130;
+      const keyboardOpen = isMobile && this.currentView === 'editor' && (shrunk || isEditingInEditor);
+
+      document.body.classList.toggle('keyboard-open', keyboardOpen);
+    };
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', updateViewport);
+      window.visualViewport.addEventListener('scroll', updateViewport);
+    }
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) baseInnerHeight = window.innerHeight;
+      this.updateHeaderContextTitle();
+      updateViewport();
+    });
+    window.addEventListener('orientationchange', () => {
+      setTimeout(() => {
+        baseInnerHeight = window.innerHeight;
+        updateViewport();
+      }, 250);
+    });
+
+    document.addEventListener('focusin', (e) => {
+      clearTimeout(blurTimer);
+      updateViewport();
+      if (window.innerWidth <= 768 && e.target?.closest?.('#note-editor-content')) {
+        setTimeout(() => {
+          const sel = window.getSelection();
+          if (sel && sel.rangeCount > 0) {
+            const rect = sel.getRangeAt(0).getBoundingClientRect();
+            const wrapper = document.getElementById('note-sections-scroll-wrapper');
+            if (wrapper && rect && rect.bottom > wrapper.getBoundingClientRect().bottom - 12) {
+              wrapper.scrollBy({ top: 64, behavior: 'smooth' });
+            }
+          }
+        }, 220);
+      }
+    });
+
+    document.addEventListener('focusout', () => {
+      clearTimeout(blurTimer);
+      blurTimer = setTimeout(updateViewport, 140);
+    });
   }
 
   closeAllDropdowns() {
@@ -577,23 +782,41 @@ class App {
 
   initSectionNav() {
     const pills = document.querySelectorAll('.sec-nav-pill');
+    const stepLabel = document.getElementById('step-counter-label');
+    const stepFill = document.getElementById('step-progress-fill');
     if (pills.length === 0) return;
+
+    const setActiveStep = (cardId) => {
+      let activeStep = 1;
+      let activeName = 'Datos';
+      pills.forEach(p => {
+        const isMatch = p.dataset.secTarget === cardId;
+        p.classList.toggle('active', isMatch);
+        p.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        if (isMatch) {
+          activeStep = parseInt(p.dataset.step || '1', 10);
+          activeName = p.dataset.stepName || 'Datos';
+        }
+      });
+      if (stepLabel) stepLabel.textContent = `Paso ${activeStep} de 4 · ${activeName}`;
+      if (stepFill) stepFill.style.width = `${activeStep * 25}%`;
+    };
 
     pills.forEach(pill => {
       pill.addEventListener('click', (e) => {
         e.preventDefault();
         const targetId = pill.dataset.secTarget;
         const targetEl = document.getElementById(targetId);
-        const scrollWrapper = document.getElementById('note-sections-scroll-wrapper') || document.querySelector('.note-sections-scroll-wrapper');
+        const scrollWrapper = document.getElementById('note-sections-scroll-wrapper');
         
         if (targetEl) {
-          pills.forEach(p => p.classList.remove('active'));
-          pill.classList.add('active');
+          if (targetEl.classList.contains('accordion-section')) {
+            this.editor.setSectionExpanded(targetId, true);
+          }
+          setActiveStep(targetId);
 
           if (scrollWrapper) {
-            const navBar = document.getElementById('mobile-section-nav');
-            const navOffset = navBar ? navBar.offsetHeight + 10 : 50;
-            const targetTop = targetEl.offsetTop - navOffset;
+            const targetTop = targetEl.offsetTop - 6;
             scrollWrapper.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
           } else {
             targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -602,23 +825,19 @@ class App {
       });
     });
 
-    // IntersectionObserver para actualizar la píldora activa al desplazarse
     const sectionCards = document.querySelectorAll('.note-section-card');
-    const scrollContainer = document.getElementById('note-sections-scroll-wrapper') || document.querySelector('.note-sections-scroll-wrapper');
+    const scrollContainer = document.getElementById('note-sections-scroll-wrapper');
 
     if ('IntersectionObserver' in window && sectionCards.length > 0) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            const cardId = entry.target.id;
-            pills.forEach(p => {
-              p.classList.toggle('active', p.dataset.secTarget === cardId);
-            });
+            setActiveStep(entry.target.id);
           }
         });
       }, {
         root: scrollContainer || null,
-        rootMargin: '-15% 0px -65% 0px',
+        rootMargin: '-10% 0px -65% 0px',
         threshold: [0, 0.2]
       });
 
@@ -784,6 +1003,17 @@ class App {
     }
   }
 
+  updateHeaderContextTitle() {
+    const titleEl = document.getElementById('header-context-title');
+    if (!titleEl) return;
+    if (this.currentView === 'editor' && window.innerWidth <= 768) {
+      const noteTitle = this.editor?.titleInput?.value?.trim();
+      titleEl.textContent = noteTitle && noteTitle !== 'Apunte sin título' ? noteTitle : 'Cuaderno';
+    } else {
+      titleEl.textContent = 'TeoNotas';
+    }
+  }
+
   /* ========================================================
      CAMBIO DE VISTAS (INICIO vs CUADERNO)
      ======================================================== */
@@ -795,6 +1025,12 @@ class App {
     const btnNavEditor = document.getElementById('btn-nav-editor');
     const mobileNavHome = document.getElementById('mobile-nav-home');
     const mobileNavEditor = document.getElementById('mobile-nav-editor');
+
+    document.body.classList.toggle('view-home', viewName === 'home');
+    document.body.classList.toggle('view-editor', viewName === 'editor');
+    if (viewName === 'home') {
+      document.body.classList.remove('keyboard-open');
+    }
 
     if (viewName === 'home') {
       homeView?.classList.remove('hidden');
@@ -825,6 +1061,8 @@ class App {
         }
       }
     }
+
+    this.updateHeaderContextTitle();
   }
 
   renderHomeRecents() {
@@ -1197,13 +1435,17 @@ class App {
     document.querySelectorAll('.theme-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.theme === theme);
     });
+    document.querySelectorAll('.more-seg-btn[data-mobile-theme]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.mobileTheme === theme);
+    });
 
-    const mobileThemeIcon = document.getElementById('mobile-theme-icon');
-    if (mobileThemeIcon) {
-      if (theme === 'dark') mobileThemeIcon.innerHTML = ICONS.moon(16);
-      else if (theme === 'light') mobileThemeIcon.innerHTML = ICONS.sun(16);
-      else if (theme === 'sepia') mobileThemeIcon.innerHTML = ICONS.scroll(16);
-    }
+    const themeColors = {
+      sepia: '#f5efe2',
+      light: '#f2f5fa',
+      dark: '#0d1320'
+    };
+    const metaTheme = document.getElementById('meta-theme-color');
+    if (metaTheme) metaTheme.setAttribute('content', themeColors[theme] || themeColors.sepia);
   }
 
   openNoteOptionsModal() {

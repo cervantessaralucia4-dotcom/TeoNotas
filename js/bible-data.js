@@ -179,23 +179,96 @@ export function getVerseCount(bookId, chapter) {
  * Traducción del Nuevo Mundo de las Santas Escrituras de JW.ORG
  */
 export const POPULAR_VERSES = {
-  'Mateo 24:14': 'Y las buenas noticias del Reino se predicarán en toda la tierra habitada para testimonio a todas las naciones, y entonces vendrá el fin.',
-  'Mateo 28:19, 20': 'Así que vayan y hagan discípulos de gente de todas las naciones, bautizándolos en el nombre del Padre y del Hijo y del espíritu santo, enseñándoles a obedecer todo lo que yo les he mandado. Y, ¡recuerden!, estoy con ustedes todos los días hasta la conclusión del sistema.',
   'Mateo 6:33': 'Por lo tanto, sigan buscando primero el Reino y la justicia de Dios, y entonces recibirán también todas estas cosas.',
-  'Salmos 83:18': 'Que la gente sepa que tu nombre es Jehová, que solo tú eres el Altísimo sobre toda la tierra.',
+  'Mateo 24:14': 'Y las buenas noticias del Reino se predicarán en toda la tierra habitada para testimonio a todas las naciones, y entonces vendrá el fin.',
+  'Mateo 28:19': 'Así que vayan y hagan discípulos de gente de todas las naciones, bautizándolos en el nombre del Padre y del Hijo y del espíritu santo,',
+  'Mateo 28:20': 'enseñándoles a obedecer todo lo que yo les he mandado. Y, ¡recuerden!, estoy con ustedes todos los días hasta la conclusión del sistema.',
+  'Mateo 28:19, 20': 'Así que vayan y hagan discípulos de gente de todas las naciones, bautizándolos en el nombre del Padre y del Hijo y del espíritu santo, enseñándoles a obedecer todo lo que yo les he mandado. Y, ¡recuerden!, estoy con ustedes todos los días hasta la conclusión del sistema.',
+  'Juan 3:16': 'Porque tanto amó Dios al mundo que dio a su Hijo unigénito, para que nadie que demuestre fe en él sea destruido, sino que tenga vida eterna.',
+  'Juan 13:34': 'Les doy un nuevo mandamiento: que se amen unos a otros; tal como yo los he amado, ámense también unos a otros.',
+  'Juan 13:35': 'De este modo todos sabrán que son mis discípulos: si se tienen amor entre sí.',
+  'Juan 13:34, 35': 'Les doy un nuevo mandamiento: que se amen unos a otros; tal como yo los he amado, ámense también unos a otros. De este modo todos sabrán que son mis discípulos: si se tienen amor entre sí.',
+  'Juan 17:3': 'Esto significa vida eterna: que lleguen a conocerte a ti, el único Dios verdadero, y a quien tú enviaste, Jesucristo.',
+  'Salmos 1:1': 'Feliz el hombre que no sigue el consejo de los malvados, que no se detiene en el camino de los pecadores y que no se sienta en el asiento de los burlones.',
+  'Salmos 23:1': 'Jehová es mi Pastor. Nada me faltará.',
+  'Salmos 37:10': 'Solo un poco más, y los malvados ya no existirán; mirarás adonde estaban, y ya no estarán allí.',
+  'Salmos 37:11': 'Pero los mansos heredarán la tierra y disfrutarán plenamente de abundante paz.',
   'Salmos 37:10, 11': 'Solo un poco más, y los malvados ya no existirán; mirarás adonde estaban, y ya no estarán allí. Pero los mansos heredarán la tierra y disfrutarán plenamente de abundante paz.',
+  'Salmos 55:22': 'Arroja tu carga sobre Jehová, y él te sostendrá. Jamás permitirá que caiga el justo.',
+  'Salmos 83:18': 'Que la gente sepa que tu nombre es Jehová, que solo tú eres el Altísimo sobre toda la tierra.',
   'Salmos 119:105': 'Tu palabra es una lámpara para mi pie y una luz para mi camino.',
-  '2 Timoteo 3:16, 17': 'Toda la Escritura está inspirada por Dios y es útil para enseñar, para censurar, para rectificar las cosas y para educar en la justicia, a fin de que el hombre de Dios esté completamente capacitado y bien preparado para realizar todo tipo de buenas obras.',
+  'Proverbios 3:5': 'Confía en Jehová con todo tu corazón y no te apoyes en tu propio entendimiento.',
+  'Proverbios 3:6': 'Tómalo en cuenta en todos tus caminos, y él enderezará tus sendas.',
   'Proverbios 3:5, 6': 'Confía en Jehová con todo tu corazón y no te apoyes en tu propio entendimiento. Tómalo en cuenta en todos tus caminos, y él enderezará tus sendas.',
-  'Isaías 41:10': 'No tengas miedo, porque estoy contigo. No te angusties, porque yo soy tu Dios. Yo te daré fuerzas. Sí, yo te ayudaré. Con mi mano derecha de justicia, de verdad te sostendré.',
-  'Apocalipsis 21:3, 4': 'Y oí una voz fuerte que salía del trono y decía: "¡Mira! La tienda de Dios está con la humanidad [...] Y les secará toda lágrima de sus ojos, y la muerte ya no existirá, ni habrá más tristeza ni llanto ni dolor. Las cosas anteriores han desaparecido".',
+  'Proverbios 27:11': 'Hijo mío, sé sabio y alegra mi corazón, para que yo le pueda responder al que me desafía.',
+  'Isaías 41:10': 'No tengas miedo, porque estoy contigo. No te angusties, porque yo soy tu Dios. Yo te daré fuerzas. Sí, yo te ayudaré. Con mi mano derecha de justicia, de verdad te sostendrá.',
+  'Jeremías 29:11': '"Porque yo sé muy bien lo que tengo en mente para ustedes —afirma Jehová—. Quiero que tengan paz, no calamidad. Quiero darles un futuro y una esperanza."',
+  'Josué 1:8': 'Este libro de la Ley no debe apartarse de tu boca. Tienes que leerlo y meditar en él día y noche, para que obedezcas cuidadosamente todo lo que está escrito en él...',
   'Romanos 12:2': 'Y dejen de amoldarse a este sistema; más bien, transfórmense renovando su mente, para que comprueben por ustedes mismos cuál es la buena, agradable y perfecta voluntad de Dios.',
+  'Romanos 15:4': 'Porque todas las cosas que fueron escritas anteriormente fueron escritas para nuestra enseñanza, para que mediante nuestro aguante y el consuelo de las Escrituras tengamos esperanza.',
+  '1 Corintios 10:13': 'No se les ha presentado ninguna tentación que no sea común a los hombres. Pero Dios es fiel, y no dejará que sean tentados más allá de lo que puedan soportar...',
+  '2 Corintios 1:3, 4': 'Alabado sea el Dios y Padre de nuestro Señor Jesucristo, el Padre de tiernas misericordias y el Dios de todo consuelo, que nos consuela en todas nuestras pruebas...',
+  'Gálatas 5:22, 23': 'Por otro lado, el fruto del espíritu es amor, felicidad, paz, paciencia, amabilidad, bondad, fe, apacibilidad, autocontrol. No hay ley contra esas cosas.',
+  'Filipenses 4:6': 'No se angustien por nada. Más bien, en cualquier situación, mediante oraciones y ruegos y dando gracias, háganle saber a Dios sus peticiones,',
+  'Filipenses 4:7': 'y la paz de Dios, que está más allá de lo que ningún ser humano puede entender, protegerá sus corazones y sus mentes por medio de Cristo Jesús.',
+  'Filipenses 4:6, 7': 'No se angustien por nada. Más bien, en cualquier situación, mediante oraciones y ruegos y dando gracias, háganle saber a Dios sus peticiones, y la paz de Dios, que está más allá de lo que ningún ser humano puede entender, protegerá sus corazones y sus mentes por medio de Cristo Jesús.',
+  'Colosenses 3:13, 14': 'Sigan soportándose unos a otros y perdonándose con generosidad incluso si alguno tiene una razón para quejarse de otro... Pero, además de todo esto, vístanse de amor, porque es un vínculo perfecto de unión.',
+  '2 Timoteo 3:16': 'Toda la Escritura está inspirada por Dios y es útil para enseñar, para censurar, para rectificar las cosas y para educar en la justicia,',
+  '2 Timoteo 3:17': 'a fin de que el hombre de Dios esté completamente capacitado y bien preparado para realizar todo tipo de buenas obras.',
+  '2 Timoteo 3:16, 17': 'Toda la Escritura está inspirada por Dios y es útil para enseñar, para censurar, para rectificar las cosas y para educar en la justicia, a fin de que el hombre de Dios esté completamente capacitado y bien preparado para realizar todo tipo de buenas obras.',
+  'Hebreos 10:24': 'Y estemos pendientes unos de otros para motivarnos a mostrar amor y a hacer buenas obras,',
+  'Hebreos 10:25': 'sin dejar de reunirnos, como algunos tienen por costumbre, sino animándonos unos a otros, y sobre todo al ver que el día se acerca.',
   'Hebreos 10:24, 25': 'Y estemos pendientes unos de otros para motivarnos a mostrar amor y a hacer buenas obras, sin dejar de reunirnos, como algunos tienen por costumbre, sino animándonos unos a otros, y sobre todo al ver que el día se acerca.',
   'Santiago 1:5': 'Por lo tanto, si a alguno de ustedes le falta sabiduría, que se la pida constantemente a Dios, y él se la dará, porque él es generoso con todos y no le reprocha nada a nadie.',
   '1 Pedro 5:7': '...mientras echan todas sus inquietudes sobre él, porque él se preocupa por ustedes.',
-  'Juan 13:34, 35': 'Les doy un nuevo mandamiento: que se amen unos a otros; tal como yo los he amado, ámense también unos a otros. De este modo todos sabrán que son mis discípulos: si se tienen amor entre sí.',
-  'Josué 1:8': 'Este libro de la Ley no debe apartarse de tu boca. Tienes que leerlo y meditar en él día y noche, para que obedezcas cuidadosamente todo lo que está escrito en él...'
+  'Apocalipsis 21:3, 4': 'Y oí una voz fuerte que salía del trono y decía: "¡Mira! La tienda de Dios está con la humanidad [...] Y les secará toda lágrima de sus ojos, y la muerte ya no existirá, ni habrá más tristeza ni llanto ni dolor. Las cosas anteriores han desaparecido".'
 };
+
+/**
+ * Busca el texto precargado normalizando rangos (ej. "3:5-6" <-> "3:5, 6")
+ * y resolviendo versículos individuales incluidos en pasajes combinados.
+ */
+export function lookupVerseText(bookName, chapter, verseSpec) {
+  if (!bookName || !chapter || !verseSpec) return '';
+  const cleanSpec = String(verseSpec).trim();
+  const direct = `${bookName} ${chapter}:${cleanSpec}`;
+  if (POPULAR_VERSES[direct]) return POPULAR_VERSES[direct];
+
+  // Normalizar guión a coma con espacio ("5-6" -> "5, 6") y viceversa
+  const dashMatch = cleanSpec.match(/^(\d+)\s*-\s*(\d+)$/);
+  if (dashMatch) {
+    const start = parseInt(dashMatch[1], 10);
+    const end = parseInt(dashMatch[2], 10);
+    if (end === start + 1) {
+      const commaKey = `${bookName} ${chapter}:${start}, ${end}`;
+      if (POPULAR_VERSES[commaKey]) return POPULAR_VERSES[commaKey];
+    }
+    // Intentar concatenar versículos individuales si todos están precargados
+    if (end > start && end - start <= 5) {
+      const parts = [];
+      for (let v = start; v <= end; v++) {
+        const single = POPULAR_VERSES[`${bookName} ${chapter}:${v}`];
+        if (!single) { parts.length = 0; break; }
+        parts.push(single);
+      }
+      if (parts.length > 0) return parts.join(' ');
+    }
+  }
+
+  return '';
+}
+
+/**
+ * Construye URL oficial de JW.ORG (NWT / TNM en español) para consultar cualquier texto en línea.
+ */
+export function getJwOrgLookupUrl(bookId, chapter, verseSpec) {
+  if (!bookId || !chapter) return 'https://www.jw.org/es/biblioteca/biblia/bi12/libros/';
+  const firstVerse = parseInt(String(verseSpec || '1').split(/[-,]/)[0], 10) || 1;
+  const b = String(bookId).padStart(2, '0');
+  const c = String(chapter).padStart(3, '0');
+  const v = String(firstVerse).padStart(3, '0');
+  return `https://www.jw.org/finder?wtlocale=S&prefer=lang&bible=${b}${c}${v}&pub=nwtsty`;
+}
 
 export function findBook(query) {
   if (!query) return null;

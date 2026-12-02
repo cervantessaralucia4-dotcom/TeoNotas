@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="sepia">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#1a202c">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f5efe2" id="meta-theme-color">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="format-detection" content="telephone=no">
   <title>TeoNotas - Cuaderno para Reuniones y Asambleas</title>
@@ -16,29 +16,29 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%234a6da7%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z%22/><path d=%22M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z%22/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232b4f81%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z%22/><path d=%22M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z%22/></svg>">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="font-roboto">
 
-  <!-- CABECERA SUPERIOR -->
+  <!-- CABECERA SUPERIOR ÚNICA Y COMPACTA -->
   <header class="app-header">
     <div class="header-left">
-      <button class="btn-toggle-sidebar" id="btn-toggle-sidebar" aria-label="Abrir catálogo de notas" title="Menú de notas">
+      <button class="btn-toggle-sidebar" id="btn-toggle-sidebar" aria-label="Abrir catálogo de apuntes" title="Catálogo de apuntes">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
 
       <div class="app-brand">
-        <div class="brand-icon-wrapper">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <div class="brand-icon-wrapper" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         </div>
         <div class="brand-text-group">
-          <h1 class="brand-title">TeoNotas</h1>
+          <h1 class="brand-title" id="header-context-title">TeoNotas</h1>
           <span class="brand-subtitle">Reuniones & Asambleas · TNM</span>
         </div>
       </div>
 
-      <!-- Selector de Vistas Principales: Inicio y Cuaderno -->
+      <!-- Selector de Vistas Principales (Desktop/Tablet) -->
       <nav class="header-nav-views" aria-label="Vistas principales">
         <button class="nav-view-btn active" id="btn-nav-home" title="Ir a la pantalla de Inicio">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -50,12 +50,13 @@
         </button>
       </nav>
 
-      <!-- Botón de Guía / ¿Cómo usar? -->
+      <!-- Botón de Guía (Desktop) -->
       <button class="btn-how-to-use" id="btn-open-guide" title="Ver guía rápida de uso">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-1 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
         <span>¿Cómo usar?</span>
       </button>
 
+      <!-- Buscador Desktop -->
       <div class="header-search">
         <span class="search-icon">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -65,19 +66,12 @@
     </div>
 
     <div class="header-right">
-      <!-- Botón de Búsqueda para Móvil -->
-      <button class="btn-mobile-search-toggle" id="btn-mobile-search-toggle" aria-label="Abrir buscador de notas" title="Buscar">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      </button>
+      <!-- Indicador discreto de guardado en móvil (solo ícono) -->
+      <span class="mobile-save-icon saved" id="mobile-save-status" role="status" aria-label="Estado de guardado: Guardado" title="Guardado automáticamente">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><polyline points="20 6 9 17 4 12"/></svg>
+      </span>
 
-      <!-- Botón de Ciclo de Temas para Móvil (Noche/Luz/Sepia en 1 toque) -->
-      <button class="btn-mobile-theme-cycle" id="btn-mobile-theme-cycle" title="Cambiar tema visual" aria-label="Cambiar tema">
-        <span id="mobile-theme-icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </span>
-      </button>
-
-      <!-- Perfil / Nombre del Usuario (Toca para editar) -->
+      <!-- Perfil / Nombre del Usuario (Desktop) -->
       <button class="user-chip-btn" id="btn-user-badge" title="Toca para cambiar tu nombre">
         <span class="user-chip-avatar">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -85,23 +79,23 @@
         <span class="user-chip-name" id="user-badge-name">Usuario</span>
       </button>
 
-      <!-- Selector de Temas Completo (Desktop/Tablet) -->
+      <!-- Selector de Temas (Desktop) -->
       <div class="theme-selector" title="Cambiar tema visual">
-        <button class="theme-btn active" data-theme="dark" title="Modo Noche">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-          <span>Noche</span>
-        </button>
-        <button class="theme-btn" data-theme="light" title="Modo Luz">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <span>Luz</span>
-        </button>
-        <button class="theme-btn" data-theme="sepia" title="Modo Sepia">
+        <button class="theme-btn" data-theme="sepia" title="Modo Cálido (Sepia)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M8 2h8a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4Z"/><path d="M8 2v20"/></svg>
-          <span>Sepia</span>
+          <span>Cálido</span>
+        </button>
+        <button class="theme-btn" data-theme="light" title="Modo Claro">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <span>Claro</span>
+        </button>
+        <button class="theme-btn" data-theme="dark" title="Modo Oscuro">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span>Oscuro</span>
         </button>
       </div>
 
-      <!-- Modo Enfoque -->
+      <!-- Modo Enfoque (Desktop) -->
       <button class="btn btn-outline btn-sm" id="btn-toggle-fullscreen" title="Modo lectura/escritura sin distracciones">
         <span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
@@ -109,10 +103,15 @@
         </span>
       </button>
 
-      <!-- Botón Nueva Nota Directo -->
-      <button class="btn-new-note" id="btn-new-note" title="Crear un nuevo apunte limpio">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <!-- Botón Nueva Nota -->
+      <button class="btn-new-note" id="btn-new-note" aria-label="Crear nuevo apunte" title="Crear un nuevo apunte limpio">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         <span class="btn-new-note-text">Nueva Nota</span>
+      </button>
+
+      <!-- Botón Menú Rápido Móvil (Buscador, Perfil, Tema, Enfoque, PDF, Ajustes) -->
+      <button class="btn-mobile-more-menu" id="btn-mobile-more-menu" aria-label="Más opciones y herramientas" title="Menú y ajustes">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
       </button>
     </div>
   </header>
@@ -124,8 +123,8 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </span>
       <input type="text" id="mobile-search-notes-input" placeholder="Buscar en temas, notas o textos..." autocomplete="off">
-      <button class="mobile-search-clear hidden" id="btn-clear-mobile-search" aria-label="Limpiar">&times;</button>
-      <button class="mobile-search-close" id="btn-close-mobile-search" aria-label="Cerrar">Cerrar</button>
+      <button class="mobile-search-clear hidden" id="btn-clear-mobile-search" aria-label="Limpiar búsqueda">&times;</button>
+      <button class="mobile-search-close" id="btn-close-mobile-search" aria-label="Cerrar buscador">Cerrar</button>
     </div>
   </div>
 
@@ -134,7 +133,7 @@
     <!-- Telón de fondo para cerrar la barra lateral en móvil al tocar afuera -->
     <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
-    <!-- BARRA LATERAL IZQUIERDA: Filtros y Lista de Notas -->
+    <!-- BARRA LATERAL IZQUIERDA: Filtros, Perfil Móvil y Lista de Notas -->
     <aside class="app-sidebar" id="app-sidebar">
       
       <!-- Cabecera móvil del catálogo -->
@@ -146,7 +145,7 @@
         <button class="sidebar-close-btn" id="btn-close-sidebar" aria-label="Cerrar catálogo">&times;</button>
       </div>
 
-      <!-- Buscador integrado en el catálogo (Visible en Móvil y Desktop) -->
+      <!-- Buscador integrado en el catálogo -->
       <div class="sidebar-search-container">
         <div class="sidebar-search-box">
           <span class="sidebar-search-icon">
@@ -236,12 +235,12 @@
       </div>
 
       <!-- Respaldo en pie de sidebar -->
-      <div class="sidebar-backup-footer" style="padding: 0.6rem 0.8rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; gap: 0.4rem;">
-        <button class="btn btn-outline btn-sm" id="btn-export-backup" title="Guardar copia de seguridad en archivo JSON" style="flex: 1; font-size: 0.72rem; padding: 0.25rem 0.4rem; display: inline-flex; align-items: center; justify-content: center; gap: 4px;">
+      <div class="sidebar-backup-footer">
+        <button class="btn btn-outline btn-sm" id="btn-export-backup" title="Guardar copia de seguridad en archivo JSON" style="flex: 1; font-size: 0.74rem; min-height: 38px;">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
           Respaldo
         </button>
-        <label class="btn btn-outline btn-sm" title="Restaurar copia de seguridad" style="flex: 1; font-size: 0.72rem; padding: 0.25rem 0.4rem; cursor: pointer; text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: 4px;">
+        <label class="btn btn-outline btn-sm" title="Restaurar copia de seguridad" style="flex: 1; font-size: 0.74rem; min-height: 38px; cursor: pointer;">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           Restaurar
           <input type="file" id="input-import-backup" accept=".json" style="display: none;">
@@ -259,7 +258,7 @@
       <div class="view-panel home-view-panel" id="home-view">
         <div class="home-content-scroll">
           
-          <!-- Banner Superior de Bienvenida con el Nombre -->
+          <!-- Banner Superior de Bienvenida -->
           <header class="home-hero-banner">
             <div class="home-hero-content">
               <div class="home-greeting-pill">
@@ -282,11 +281,11 @@
                 </div>
                 <button class="btn-change-name-inline" id="btn-edit-home-name" title="Cambiar tu nombre">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
-                  <span>Cambiar mi nombre</span>
+                  <span>Cambiar nombre</span>
                 </button>
-                <button class="btn btn-sm btn-outline" id="btn-continue-last-note" style="display: none;" title="Abrir tu apunte actual">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                  <span>Ir al apunte abierto</span>
+                <button class="btn btn-sm btn-primary" id="btn-continue-last-note" style="display: none;" title="Abrir tu apunte actual">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                  <span>Continuar apunte</span>
                 </button>
               </div>
             </div>
@@ -314,14 +313,14 @@
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon" style="color:var(--accent-gold);"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
                   <span>¿Qué reunión o asamblea tienes hoy?</span>
                 </h2>
-                <p class="home-section-subtitle">Selecciona el tipo de reunión para abrir un nuevo apunte organizado en sus 4 secciones:</p>
+                <p class="home-section-subtitle">Selecciona el tipo de reunión para abrir un nuevo apunte organizado:</p>
               </div>
             </div>
 
             <div class="home-quick-meetings-grid">
               <!-- Tarjeta 1: Fin de semana -->
-              <div class="quick-meeting-card" data-create-type="fin_semana">
-                <div class="meeting-card-icon" style="background: rgba(74, 109, 167, 0.15); color: #6d93d1;">
+              <div class="quick-meeting-card" data-create-type="fin_semana" role="button" tabindex="0">
+                <div class="meeting-card-icon" style="background: rgba(74, 109, 167, 0.14); color: var(--jw-blue);">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M8 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M16 14h.01"/></svg>
                 </div>
                 <div class="meeting-card-info">
@@ -329,14 +328,12 @@
                   <h3 class="meeting-card-title">Discurso Público y La Atalaya</h3>
                   <p class="meeting-card-desc">Ideal para registrar el discurso de 30 min y las perlas del estudio semanal de La Atalaya.</p>
                 </div>
-                <button class="btn-start-meeting" title="Crear apunte de Fin de Semana">
-                  + Tomar Apuntes
-                </button>
+                <button class="btn-start-meeting" type="button">+ Tomar Apuntes</button>
               </div>
 
               <!-- Tarjeta 2: Entre semana -->
-              <div class="quick-meeting-card" data-create-type="entre_semana">
-                <div class="meeting-card-icon" style="background: rgba(13, 148, 136, 0.15); color: #14b8a6;">
+              <div class="quick-meeting-card" data-create-type="entre_semana" role="button" tabindex="0">
+                <div class="meeting-card-icon" style="background: rgba(13, 148, 136, 0.14); color: var(--accent-teal);">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
                 </div>
                 <div class="meeting-card-info">
@@ -344,14 +341,12 @@
                   <h3 class="meeting-card-title">Vida y Ministerio Cristianos</h3>
                   <p class="meeting-card-desc">Tesoros de la Biblia, Seamos Mejores Maestros y Nuestra Vida Cristiana.</p>
                 </div>
-                <button class="btn-start-meeting" title="Crear apunte de Entre Semana">
-                  + Tomar Apuntes
-                </button>
+                <button class="btn-start-meeting" type="button">+ Tomar Apuntes</button>
               </div>
 
               <!-- Tarjeta 3: Asamblea de Circuito -->
-              <div class="quick-meeting-card" data-create-type="asamblea_circuito">
-                <div class="meeting-card-icon" style="background: rgba(124, 58, 237, 0.15); color: #a78bfa;">
+              <div class="quick-meeting-card" data-create-type="asamblea_circuito" role="button" tabindex="0">
+                <div class="meeting-card-icon" style="background: rgba(124, 58, 237, 0.14); color: var(--accent-purple);">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M3.5 21 12 3l8.5 18"/><path d="M12 3v18"/><path d="m14 21 3.5-6"/><path d="m6.5 15 3.5 6"/></svg>
                 </div>
                 <div class="meeting-card-info">
@@ -359,14 +354,12 @@
                   <h3 class="meeting-card-title">Programa de 1 Día</h3>
                   <p class="meeting-card-desc">Apuntes para la visita del Superintendente de Circuito o Representante de Sucursal.</p>
                 </div>
-                <button class="btn-start-meeting" title="Crear apunte de Asamblea de Circuito">
-                  + Tomar Apuntes
-                </button>
+                <button class="btn-start-meeting" type="button">+ Tomar Apuntes</button>
               </div>
 
               <!-- Tarjeta 4: Asamblea Regional -->
-              <div class="quick-meeting-card" data-create-type="asamblea_regional">
-                <div class="meeting-card-icon" style="background: rgba(192, 38, 211, 0.15); color: #e879f9;">
+              <div class="quick-meeting-card" data-create-type="asamblea_regional" role="button" tabindex="0">
+                <div class="meeting-card-icon" style="background: rgba(192, 38, 211, 0.14); color: #a21caf;">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
                 </div>
                 <div class="meeting-card-info">
@@ -374,14 +367,12 @@
                   <h3 class="meeting-card-title">Gran Asamblea (3 Días)</h3>
                   <p class="meeting-card-desc">Series de discursos, representaciones dramáticas y discursos temáticos del programa.</p>
                 </div>
-                <button class="btn-start-meeting" title="Crear apunte de Asamblea Regional">
-                  + Tomar Apuntes
-                </button>
+                <button class="btn-start-meeting" type="button">+ Tomar Apuntes</button>
               </div>
 
               <!-- Tarjeta 5: Adoración en Familia -->
-              <div class="quick-meeting-card" data-create-type="estudio_personal">
-                <div class="meeting-card-icon" style="background: rgba(37, 99, 235, 0.15); color: #60a5fa;">
+              <div class="quick-meeting-card" data-create-type="estudio_personal" role="button" tabindex="0">
+                <div class="meeting-card-icon" style="background: rgba(37, 99, 235, 0.14); color: #2563eb;">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
                 </div>
                 <div class="meeting-card-info">
@@ -389,14 +380,12 @@
                   <h3 class="meeting-card-title">Adoración en Familia</h3>
                   <p class="meeting-card-desc">Proyectos familiares, lectura bíblica semanal y temas de investigación personal.</p>
                 </div>
-                <button class="btn-start-meeting" title="Crear apunte de Adoración en Familia">
-                  + Tomar Apuntes
-                </button>
+                <button class="btn-start-meeting" type="button">+ Tomar Apuntes</button>
               </div>
 
               <!-- Tarjeta 6: Visita Especial / Conmemoración -->
-              <div class="quick-meeting-card" data-create-type="especial">
-                <div class="meeting-card-icon" style="background: rgba(217, 119, 6, 0.15); color: #fbbf24;">
+              <div class="quick-meeting-card" data-create-type="especial" role="button" tabindex="0">
+                <div class="meeting-card-icon" style="background: rgba(161, 72, 7, 0.14); color: var(--accent-gold);">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
                 </div>
                 <div class="meeting-card-info">
@@ -404,9 +393,7 @@
                   <h3 class="meeting-card-title">Visitas Especiales & Conmemoración</h3>
                   <p class="meeting-card-desc">Ocasiones solemnes y programas especiales anuales.</p>
                 </div>
-                <button class="btn-start-meeting" title="Crear apunte Especial">
-                  + Tomar Apuntes
-                </button>
+                <button class="btn-start-meeting" type="button">+ Tomar Apuntes</button>
               </div>
             </div>
           </section>
@@ -421,13 +408,13 @@
                 </h2>
                 <p class="home-section-subtitle">Accede rápidamente a tus notas guardadas en este dispositivo:</p>
               </div>
-              <button class="btn btn-sm btn-outline" id="btn-home-view-all-notes" title="Ver todas las notas en el menú lateral" style="display: inline-flex; align-items: center; gap: 4px;">
-                <span>Ver Catálogo Completo</span>
+              <button class="btn btn-sm btn-outline" id="btn-home-view-all-notes" title="Ver todas las notas en el catálogo">
+                <span>Ver Catálogo</span>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </button>
             </div>
 
-            <!-- Buscador en Inicio para Móvil y Desktop -->
+            <!-- Buscador en Inicio -->
             <div class="home-search-container">
               <div class="home-search-box">
                 <span class="home-search-icon">
@@ -448,276 +435,279 @@
       </div>
 
       <!-- ========================================================
-           EDITOR DE APUNTES (4 SECCIONES)
+           EDITOR DE APUNTES (4 SECCIONES, MOBILE-FIRST LIMPIO)
            ======================================================== -->
       <div class="view-panel editor-view-panel hidden" id="editor-view">
 
-        <!-- BARRA PEGAJOSA DE NAVEGACIÓN RÁPIDA ENTRE LAS 4 SECCIONES (MÓVIL & TABLET) -->
-        <nav class="mobile-section-nav" id="mobile-section-nav" aria-label="Navegación entre las 4 secciones">
-          <div class="sec-nav-track">
-            <button class="sec-nav-pill active" data-sec-target="sec-card-1">
+        <!-- BARRA COMPACTA DE PASOS (Paso X de 4 + progreso + tabs sin recortes) -->
+        <nav class="mobile-section-nav" id="mobile-section-nav" aria-label="Pasos del cuaderno">
+          <div class="step-nav-meta">
+            <span class="step-counter-label" id="step-counter-label">Paso 1 de 4 · Datos</span>
+            <div class="step-meta-actions">
+              <button class="btn-step-mini" id="btn-step-pdf" title="Exportar a PDF" aria-label="Exportar a PDF">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <span>PDF</span>
+              </button>
+              <button class="btn-step-mini" id="btn-step-options" title="Opciones del apunte" aria-label="Opciones del apunte">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="sec-nav-track" role="tablist" aria-label="Ir a sección">
+            <button class="sec-nav-pill active" data-sec-target="sec-card-1" data-step="1" data-step-name="Datos" role="tab" aria-selected="true">
               <span class="pill-badge">1</span>
               <span class="pill-text">Datos</span>
             </button>
-            <button class="sec-nav-pill" data-sec-target="sec-card-2">
+            <button class="sec-nav-pill" data-sec-target="sec-card-2" data-step="2" data-step-name="Texto Base" role="tab" aria-selected="false">
               <span class="pill-badge">2</span>
-              <span class="pill-text">Texto Base</span>
+              <span class="pill-text">Base</span>
             </button>
-            <button class="sec-nav-pill" data-sec-target="sec-card-3">
+            <button class="sec-nav-pill" data-sec-target="sec-card-3" data-step="3" data-step-name="Desarrollo" role="tab" aria-selected="false">
               <span class="pill-badge">3</span>
               <span class="pill-text">Desarrollo</span>
             </button>
-            <button class="sec-nav-pill" data-sec-target="sec-card-4">
+            <button class="sec-nav-pill" data-sec-target="sec-card-4" data-step="4" data-step-name="Resumen" role="tab" aria-selected="false">
               <span class="pill-badge">4</span>
-              <span class="pill-text">Aplicación</span>
+              <span class="pill-text">Resumen</span>
             </button>
           </div>
-          <div class="sec-nav-status">
-            <span class="sec-save-pill" id="mobile-save-status">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Guardado</span>
-            </span>
+
+          <div class="step-progress-track" aria-hidden="true">
+            <div class="step-progress-fill" id="step-progress-fill" style="width: 25%;"></div>
           </div>
         </nav>
 
-        <!-- SCROLL CONTAINER GENERAL PARA LAS 4 SECCIONES -->
+        <!-- ÁREA PRINCIPAL DE LECTURA Y ESCRITURA -->
         <div class="note-sections-scroll-wrapper" id="note-sections-scroll-wrapper">
 
-        <!-- ========================================================
-             SECCIÓN 1: TÍTULO Y DATOS DE LA REUNIÓN
-             ======================================================== -->
-        <section class="note-section-card section-1-header" id="sec-card-1" aria-labelledby="sec1-title">
-          <div class="section-badge-row">
-            <span class="section-pill">Sección 1</span>
-            <span class="section-name" id="sec1-title">Título y Datos de la Reunión</span>
-            
-            <div class="note-actions-toolbar">
-              <span class="save-status saved" id="save-status-indicator" style="display: inline-flex; align-items: center; gap: 3px;">
-                Guardado
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              
-              <button class="btn btn-outline btn-sm" id="btn-pin-current-note" title="Fijar nota arriba" style="display: inline-flex; align-items: center; gap: 4px;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <span>Fijar</span>
+          <!-- ========================================================
+               SECCIÓN 1: TÍTULO Y DATOS DE LA REUNIÓN (COLAPSABLE)
+               ======================================================== -->
+          <section class="note-section-card section-1-header accordion-section" id="sec-card-1" aria-labelledby="sec1-title" data-expanded="true">
+            <div class="section-badge-row">
+              <button class="section-accordion-trigger" type="button" aria-expanded="true" aria-controls="sec1-body">
+                <span class="section-kicker">1 · Datos de la reunión</span>
+                <span class="section-collapsed-summary" id="sec1-preview-summary"></span>
+                <svg class="accordion-chevron svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
 
-              <button class="btn btn-outline btn-sm" id="btn-copy-summary" title="Copiar resumen para WhatsApp o mensajes" style="display: inline-flex; align-items: center; gap: 4px;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <span>Copiar</span>
-              </button>
+              <!-- Toolbar de acciones para Desktop -->
+              <div class="note-actions-toolbar">
+                <span class="save-status saved" id="save-status-indicator" style="display: inline-flex; align-items: center; gap: 3px;">
+                  Guardado
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                
+                <button class="btn btn-outline btn-sm" id="btn-pin-current-note" title="Fijar nota arriba">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <span>Fijar</span>
+                </button>
 
-              <!-- Botón Directo para Guardar/Imprimir en PDF -->
-              <button class="btn btn-outline btn-sm" id="btn-quick-print-pdf" title="Guardar o imprimir apunte en PDF" style="display: inline-flex; align-items: center; gap: 4px;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                <span>PDF</span>
-              </button>
+                <button class="btn btn-outline btn-sm" id="btn-copy-summary" title="Copiar resumen para WhatsApp">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Copiar</span>
+                </button>
 
-              <!-- Botón de Opciones Completo (Abre Action Sheet / Modal Cómodo) -->
-              <button class="btn btn-outline btn-sm" id="btn-open-options-modal" title="Más opciones de la nota" style="display: inline-flex; align-items: center; gap: 4px;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
-                <span>Opciones</span>
-              </button>
-            </div>
-          </div>
+                <button class="btn btn-outline btn-sm" id="btn-quick-print-pdf" title="Guardar o imprimir apunte en PDF">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  <span>PDF</span>
+                </button>
 
-          <!-- Selector de Tipo de Reunión y Título Principal -->
-          <div class="sec1-inputs-group">
-            <select class="note-type-select" id="note-type-select" aria-label="Tipo de reunión">
-              <!-- Opciones dinámicas de JW.ORG -->
-            </select>
-            <input type="text" class="note-title-input" id="note-title-input" placeholder="Escribe aquí el tema del discurso o título..." value="">
-          </div>
-
-          <!-- Campos complementarios: Orador, Fecha, Lugar -->
-          <div class="metadata-fields-grid">
-            <div class="meta-field-item">
-              <span class="field-icon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              </span>
-              <input type="text" id="note-speaker-input" placeholder="Discursante / Orador">
-            </div>
-            <div class="meta-field-item">
-              <span class="field-icon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
-              </span>
-              <input type="datetime-local" id="note-date-input">
-            </div>
-            <div class="meta-field-item">
-              <span class="field-icon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              </span>
-              <input type="text" id="note-location-input" placeholder="Salón del Reino / Salón de Asambleas">
-            </div>
-          </div>
-        </section>
-
-        <!-- ========================================================
-             SECCIÓN 2: TEXTO CLAVE O BASE
-             ======================================================== -->
-        <section class="note-section-card section-2-key-scripture" id="sec-card-2" aria-labelledby="sec2-title">
-          <div class="section-badge-row">
-            <div style="display: flex; align-items: center; gap: 0.5rem;">
-              <span class="section-pill gold">Sección 2</span>
-              <span class="section-name" id="sec2-title">Texto Clave o Base del Discurso</span>
-            </div>
-            <div class="sec2-actions">
-              <button class="btn btn-sm btn-primary" id="btn-pick-key-scripture" title="Abrir selector bíblico para el texto temático" style="display: inline-flex; align-items: center; gap: 4px;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                <span>Escoger Texto Base</span>
-              </button>
-              <button class="btn btn-sm btn-outline" id="btn-clear-key-scripture" title="Limpiar texto base">
-                Limpiar
-              </button>
-            </div>
-          </div>
-
-          <div class="key-scripture-container">
-            <div class="key-scripture-ref-row">
-              <span class="key-sc-icon" style="display:inline-flex; align-items:center; gap:4px;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon" style="color:var(--accent-gold);"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                Cita:
-              </span>
-              <input type="text" id="key-scripture-ref" placeholder="Ej: Mateo 24:14 o Salmos 83:18">
-            </div>
-            <div class="key-scripture-text-row">
-              <textarea id="key-scripture-text" rows="2" placeholder="Texto bíblico base (Traducción del Nuevo Mundo)..."></textarea>
-            </div>
-          </div>
-        </section>
-
-        <!-- ========================================================
-             SECCIÓN 3: DESARROLLO DEL TEMA O DISCURSO
-             ======================================================== -->
-        <section class="note-section-card section-3-development" id="sec-card-3" aria-labelledby="sec3-title">
-          <div class="section-badge-row">
-            <div style="display: flex; align-items: center; gap: 0.5rem;">
-              <span class="section-pill blue">Sección 3</span>
-              <span class="section-name" id="sec3-title">Desarrollo del Tema o Discurso</span>
-            </div>
-
-            <!-- Controles de Tipografía -->
-            <div class="font-controls" title="Ajustar tamaño y estilo de letra">
-              <button class="tool-btn font-size-btn" id="btn-font-decrease" title="Reducir tamaño de letra">A-</button>
-              <button class="tool-btn font-size-btn" id="btn-font-increase" title="Aumentar tamaño de letra">A+</button>
-              <select class="font-family-select" id="font-family-select" title="Cambiar tipo de letra">
-                <option value="roboto">Roboto (JW.ORG)</option>
-                <option value="noto">Noto Sans</option>
-                <option value="serif">Merriweather (Serif)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Barra de herramientas para el desarrollo -->
-          <div class="editor-toolbar" aria-label="Herramientas de formato para el desarrollo">
-            <!-- Botón para citar textos secundarios dentro del desarrollo -->
-            <div class="toolbar-group">
-              <button class="btn btn-open-bible-picker" title="Insertar cita bíblica dentro de los apuntes (Ctrl+Alt+B)" style="display: inline-flex; align-items: center; gap: 5px;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><line x1="12" y1="9" x2="12" y2="15"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
-                <span>Citar Texto en los Apuntes</span>
-              </button>
-            </div>
-
-            <div class="tool-separator"></div>
-
-            <!-- Encabezados -->
-            <div class="toolbar-group">
-              <button class="tool-btn" data-format="formatBlock" data-value="h2" title="Encabezado Principal (H2)">H2</button>
-              <button class="tool-btn" data-format="formatBlock" data-value="h3" title="Subtítulo (H3)">H3</button>
-              <button class="tool-btn" data-format="formatBlock" data-value="p" title="Párrafo normal">¶</button>
-            </div>
-
-            <div class="tool-separator"></div>
-
-            <!-- Estilos -->
-            <div class="toolbar-group">
-              <button class="tool-btn" data-format="bold" title="Negrita (Ctrl+B)"><strong>B</strong></button>
-              <button class="tool-btn" data-format="italic" title="Cursiva (Ctrl+I)"><em>I</em></button>
-              <button class="tool-btn" data-format="underline" title="Subrayado (Ctrl+U)"><u>U</u></button>
-            </div>
-
-            <div class="tool-separator"></div>
-
-            <!-- Listas -->
-            <div class="toolbar-group">
-              <button class="tool-btn" data-format="insertUnorderedList" title="Lista con viñetas">• Viñetas</button>
-              <button class="tool-btn" data-format="insertOrderedList" title="Lista numerada">1. Lista</button>
-            </div>
-
-            <div class="tool-separator"></div>
-
-            <!-- Resaltadores -->
-            <div class="toolbar-group">
-              <div class="highlight-palette" title="Resaltador">
-                <button class="hl-color-btn" data-color="#fef08a" style="background: #fef08a;" title="Resaltar Amarillo"></button>
-                <button class="hl-color-btn" data-color="#bbf7d0" style="background: #bbf7d0;" title="Resaltar Verde"></button>
-                <button class="hl-color-btn" data-color="#bae6fd" style="background: #bae6fd;" title="Resaltar Celeste"></button>
-                <button class="hl-color-btn" data-color="#fbcfe8" style="background: #fbcfe8;" title="Resaltar Rosa"></button>
-                <button class="hl-color-btn hl-clear-btn" data-color="transparent" title="Quitar color resaltado (Sin color)">✕</button>
+                <button class="btn btn-outline btn-sm" id="btn-open-options-modal" title="Más opciones de la nota">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                  <span>Opciones</span>
+                </button>
               </div>
             </div>
-          </div>
 
-          <!-- Hoja donde se escribe el desarrollo -->
-          <div class="development-paper-container">
-            <article class="editor-paper" id="note-editor-content" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" placeholder="Escribe aquí el desarrollo del discurso, argumentos y explicaciones...">
-              <!-- Contenido del desarrollo -->
-            </article>
-          </div>
-        </section>
+            <div class="section-accordion-body" id="sec1-body">
+              <div class="sec1-inputs-group">
+                <select class="note-type-select" id="note-type-select" aria-label="Tipo de reunión">
+                  <!-- Opciones dinámicas -->
+                </select>
+                <input type="text" class="note-title-input" id="note-title-input" placeholder="Tema del discurso o título del apunte..." value="">
+              </div>
 
-        <!-- ========================================================
-             SECCIÓN 4: RESUMEN Y APLICACIÓN PERSONAL
-             ======================================================== -->
-        <section class="note-section-card section-4-summary-app" id="sec-card-4" aria-labelledby="sec4-title">
-          <div class="section-badge-row">
-            <span class="section-pill green">Sección 4</span>
-            <span class="section-name" id="sec4-title">Resumen y Aplicación Personal</span>
-          </div>
+              <div class="metadata-fields-grid">
+                <div class="meta-field-item">
+                  <span class="field-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  </span>
+                  <input type="text" id="note-speaker-input" aria-label="Discursante u orador" placeholder="Discursante / Orador">
+                </div>
+                <div class="meta-field-item">
+                  <span class="field-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+                  </span>
+                  <input type="datetime-local" id="note-date-input" aria-label="Fecha y hora">
+                </div>
+                <div class="meta-field-item">
+                  <span class="field-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </span>
+                  <input type="text" id="note-location-input" aria-label="Lugar" placeholder="Salón del Reino / Asambleas">
+                </div>
+              </div>
+            </div>
+          </section>
 
-          <div class="sec4-grid">
-            <!-- 4.1 Resumen -->
-            <div class="sec4-card-item">
-              <label for="note-summary-input" class="sec4-label">
-                <span style="display:inline-flex; align-items:center; gap:5px;">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon" style="color:var(--accent-gold);"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-1 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
-                  <strong>Resumen del Discurso:</strong>
-                </span>
-                <small>Ideas principales y puntos clave a recordar</small>
-              </label>
-              <textarea id="note-summary-input" rows="3" placeholder="Resume en 2 o 3 ideas las conclusiones principales que enseñó el orador..."></textarea>
+          <!-- ========================================================
+               SECCIÓN 2: TEXTO CLAVE O BASE (COLAPSABLE)
+               ======================================================== -->
+          <section class="note-section-card section-2-key-scripture accordion-section" id="sec-card-2" aria-labelledby="sec2-title" data-expanded="true">
+            <div class="section-badge-row">
+              <button class="section-accordion-trigger" type="button" aria-expanded="true" aria-controls="sec2-body">
+                <span class="section-kicker" id="sec2-title">2 · Texto clave o base</span>
+                <span class="section-collapsed-summary" id="sec2-preview-summary"></span>
+                <svg class="accordion-chevron svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
             </div>
 
-            <!-- 4.2 Aplicación Personal -->
-            <div class="sec4-card-item">
-              <label for="note-application-input" class="sec4-label">
-                <span style="display:inline-flex; align-items:center; gap:5px;">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon" style="color:var(--accent-teal);"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="6" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-                  <strong>Aplicación Personal:</strong>
-                </span>
-                <small>¿Cómo lo pondré en práctica en mi vida esta semana?</small>
-              </label>
-              <textarea id="note-application-input" rows="3" placeholder="Escribe una meta específica para el ministerio, la familia o tu adoración a Jehová..."></textarea>
+            <div class="section-accordion-body" id="sec2-body">
+              <div class="sec2-actions">
+                <button class="btn btn-sm btn-primary" id="btn-pick-key-scripture" title="Abrir selector bíblico para el texto temático">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  <span>Escoger Texto Base</span>
+                </button>
+                <button class="btn btn-sm btn-outline" id="btn-clear-key-scripture" title="Limpiar texto base">
+                  Limpiar
+                </button>
+              </div>
+
+              <div class="key-scripture-container">
+                <div class="key-scripture-ref-row">
+                  <span class="key-sc-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon" style="color:var(--accent-gold);"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    Cita:
+                  </span>
+                  <input type="text" id="key-scripture-ref" placeholder="Ej: Mateo 24:14 o Salmos 83:18">
+                </div>
+                <div class="key-scripture-text-row">
+                  <textarea id="key-scripture-text" rows="2" placeholder="Texto bíblico base (Traducción del Nuevo Mundo)..."></textarea>
+                </div>
+              </div>
             </div>
+          </section>
+
+          <!-- ========================================================
+               SECCIÓN 3: DESARROLLO DEL TEMA O DISCURSO (FOCO PRINCIPAL)
+               ======================================================== -->
+          <section class="note-section-card section-3-development" id="sec-card-3" aria-labelledby="sec3-title">
+            <div class="section-badge-row section-3-header-row">
+              <span class="section-kicker" id="sec3-title">3 · Desarrollo y apuntes</span>
+
+              <!-- Controles de Tipografía (Desktop; en móvil viven en el menú ⋯) -->
+              <div class="font-controls" title="Ajustar tamaño y estilo de letra">
+                <button class="tool-btn font-size-btn" id="btn-font-decrease" title="Reducir tamaño de letra">A-</button>
+                <button class="tool-btn font-size-btn" id="btn-font-increase" title="Aumentar tamaño de letra">A+</button>
+                <select class="font-family-select" id="font-family-select" title="Cambiar tipo de letra" aria-label="Tipo de letra">
+                  <option value="roboto">Roboto (JW.ORG)</option>
+                  <option value="noto">Noto Sans</option>
+                  <option value="serif">Merriweather (Serif)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Ancla Desktop para la barra de herramientas (en móvil la barra se fija abajo/sobre el teclado) -->
+            <div class="editor-toolbar-slot" id="editor-toolbar-slot"></div>
+
+            <!-- Hoja limpia de escritura -->
+            <div class="development-paper-container">
+              <article class="editor-paper" id="note-editor-content" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Desarrollo del discurso o tema" placeholder="Escribe aquí los puntos del discurso, ideas clave y explicaciones...">
+                <!-- Contenido del desarrollo -->
+              </article>
+            </div>
+          </section>
+
+          <!-- ========================================================
+               SECCIÓN 4: RESUMEN Y APLICACIÓN PERSONAL (COLAPSABLE)
+               ======================================================== -->
+          <section class="note-section-card section-4-summary-app accordion-section" id="sec-card-4" aria-labelledby="sec4-title" data-expanded="true">
+            <div class="section-badge-row">
+              <button class="section-accordion-trigger" type="button" aria-expanded="true" aria-controls="sec4-body">
+                <span class="section-kicker" id="sec4-title">4 · Resumen y aplicación</span>
+                <span class="section-collapsed-summary" id="sec4-preview-summary"></span>
+                <svg class="accordion-chevron svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </div>
+
+            <div class="section-accordion-body" id="sec4-body">
+              <div class="sec4-grid">
+                <div class="sec4-card-item">
+                  <label for="note-summary-input" class="sec4-label">
+                    <strong>Resumen del discurso</strong>
+                    <small>Ideas principales a recordar</small>
+                  </label>
+                  <textarea id="note-summary-input" rows="2" placeholder="Resume en 2 o 3 ideas las conclusiones principales..."></textarea>
+                </div>
+
+                <div class="sec4-card-item">
+                  <label for="note-application-input" class="sec4-label">
+                    <strong>Aplicación personal</strong>
+                    <small>¿Cómo lo pondré en práctica esta semana?</small>
+                  </label>
+                  <textarea id="note-application-input" rows="2" placeholder="Meta práctica para el ministerio, la familia o tu adoración..."></textarea>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- BARRA ÚNICA DE FORMATO (En Desktop va arriba del papel; en Móvil fija sobre barra/teclado) -->
+        <div class="editor-toolbar" id="editor-formatting-toolbar" role="toolbar" aria-label="Herramientas de formato y citas">
+          <button class="btn-citar-toolbar btn-open-bible-picker" type="button" title="Citar texto bíblico (Ctrl+Alt+B)" aria-label="Citar texto bíblico">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><line x1="12" y1="9" x2="12" y2="15"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
+            <span>Citar</span>
+          </button>
+
+          <div class="tool-separator" aria-hidden="true"></div>
+
+          <button class="tool-btn" type="button" data-format="undo" title="Deshacer" aria-label="Deshacer">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          </button>
+
+          <button class="tool-btn" type="button" data-format="bold" title="Negrita (Ctrl+B)" aria-label="Negrita"><strong>B</strong></button>
+          <button class="tool-btn" type="button" data-format="italic" title="Cursiva (Ctrl+I)" aria-label="Cursiva"><em>I</em></button>
+          <button class="tool-btn" type="button" data-format="underline" title="Subrayado (Ctrl+U)" aria-label="Subrayado"><u>U</u></button>
+
+          <div class="tool-separator" aria-hidden="true"></div>
+
+          <button class="tool-btn" type="button" data-format="formatBlock" data-value="h2" title="Encabezado (H2)" aria-label="Título H2">H2</button>
+          <button class="tool-btn" type="button" data-format="formatBlock" data-value="h3" title="Subtítulo (H3)" aria-label="Subtítulo H3">H3</button>
+          <button class="tool-btn" type="button" data-format="formatBlock" data-value="p" title="Párrafo normal" aria-label="Párrafo normal">¶</button>
+
+          <div class="tool-separator" aria-hidden="true"></div>
+
+          <button class="tool-btn" type="button" data-format="insertUnorderedList" title="Lista con viñetas" aria-label="Lista con viñetas">• Lista</button>
+          <button class="tool-btn" type="button" data-format="insertOrderedList" title="Lista numerada" aria-label="Lista numerada">1. Lista</button>
+
+          <div class="tool-separator" aria-hidden="true"></div>
+
+          <div class="highlight-palette" role="group" aria-label="Colores de resaltado">
+            <button class="hl-color-btn" type="button" data-color="#fef08a" style="background: #fef08a;" title="Resaltar Amarillo" aria-label="Resaltar amarillo"></button>
+            <button class="hl-color-btn" type="button" data-color="#bbf7d0" style="background: #bbf7d0;" title="Resaltar Verde" aria-label="Resaltar verde"></button>
+            <button class="hl-color-btn" type="button" data-color="#bae6fd" style="background: #bae6fd;" title="Resaltar Celeste" aria-label="Resaltar celeste"></button>
+            <button class="hl-color-btn" type="button" data-color="#fbcfe8" style="background: #fbcfe8;" title="Resaltar Rosa" aria-label="Resaltar rosa"></button>
+            <button class="hl-color-btn hl-clear-btn" type="button" data-color="transparent" title="Quitar resaltado" aria-label="Quitar resaltado">✕</button>
           </div>
-        </section>
-
-      </div>
-
-      <!-- BANDEJA DERECHA: TEXTOS CITADOS EN LA REUNIÓN (FLOTANTE O EN PANEL) -->
-      <aside class="meeting-scriptures-tray" aria-label="Textos bíblicos citados en la reunión">
-        <div class="tray-header">
-          <span class="tray-header-title" style="display:inline-flex; align-items:center; gap:6px;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-            <span>Textos Citados (TNM)</span>
-          </span>
-          <span class="tray-count-pill" id="cited-scriptures-count">0</span>
         </div>
 
-        <div class="tray-content-scroll" id="cited-scriptures-list">
-          <!-- Lista en vivo de textos citados -->
-        </div>
-      </aside>
+        <!-- BANDEJA DERECHA: TEXTOS CITADOS (Desktop > 1100px) -->
+        <aside class="meeting-scriptures-tray" aria-label="Textos bíblicos citados en la reunión">
+          <div class="tray-header">
+            <span class="tray-header-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span>Textos Citados (TNM)</span>
+            </span>
+            <span class="tray-count-pill" id="cited-scriptures-count">0</span>
+          </div>
+
+          <div class="tray-content-scroll" id="cited-scriptures-list">
+            <!-- Lista en vivo de textos citados -->
+          </div>
+        </aside>
 
       </div> <!-- /#editor-view -->
 
@@ -725,14 +715,8 @@
 
   </div>
 
-  <!-- BOTÓN FLOTANTE (FAB) PARA CELULARES Y TABLETS -->
-  <button class="fab-bible-picker btn-open-bible-picker" id="mobile-fab-bible" aria-label="Añadir texto bíblico" title="Citar texto bíblico (TNM)">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><line x1="12" y1="9" x2="12" y2="15"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
-    <span>Citar Texto</span>
-  </button>
-
-  <!-- BARRA DE NAVEGACIÓN INFERIOR PARA MÓVILES -->
-  <nav class="mobile-bottom-nav" aria-label="Navegación móvil">
+  <!-- BARRA DE NAVEGACIÓN INFERIOR LIMPIA PARA MÓVILES (4 ELEMENTOS MÁX., SE OCULTA AL ABRIR TECLADO) -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Navegación principal móvil">
     <button class="bottom-nav-item active" id="mobile-nav-home">
       <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
       <span>Inicio</span>
@@ -741,31 +725,114 @@
       <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
       <span>Cuaderno</span>
     </button>
-    <button class="bottom-nav-item btn-center-highlight btn-open-bible-picker" title="Citar texto bíblico">
-      <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><line x1="12" y1="9" x2="12" y2="15"/><line x1="9" y1="12" x2="15" y2="12"/></svg></span>
-      <span>+ Citar</span>
-    </button>
-    <button class="bottom-nav-item" id="mobile-nav-notes" title="Ver catálogo de notas">
+    <button class="bottom-nav-item" id="mobile-nav-notes" title="Ver catálogo de apuntes">
       <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h7"/><circle cx="18" cy="18" r="3"/></svg></span>
       <span>Notas</span>
     </button>
-    <button class="bottom-nav-item" id="mobile-nav-guide" title="Guía de uso">
+    <button class="bottom-nav-item" id="mobile-nav-guide" title="Guía rápida de uso">
       <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-1 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span>
       <span>Ayuda</span>
     </button>
   </nav>
 
+  <!-- MODAL MENÚ RÁPIDO MÓVIL (Buscador, Perfil, Tema, Enfoque, Fuente, Opciones) -->
+  <div class="modal-backdrop hidden" id="mobile-more-modal" role="dialog" aria-modal="true" aria-labelledby="mobile-more-title">
+    <div class="modal-dialog mobile-more-dialog">
+      <div class="mobile-sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div>
+            <h3 id="mobile-more-title">Herramientas y Ajustes</h3>
+            <p class="modal-subtitle">Acceso rápido sin saturar la pantalla</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="btn-close-mobile-more" aria-label="Cerrar menú">&times;</button>
+      </div>
+
+      <div class="modal-body mobile-more-body">
+        <!-- Buscador y Perfil -->
+        <div class="more-quick-grid">
+          <button class="more-tile-btn" id="btn-more-search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Buscar notas</span>
+          </button>
+          <button class="more-tile-btn" id="btn-more-profile">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span id="mobile-more-user-name">Usuario</span>
+          </button>
+          <button class="more-tile-btn" id="btn-more-focus">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            <span id="mobile-more-focus-label">Modo Enfoque</span>
+          </button>
+          <button class="more-tile-btn" id="btn-more-guide">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-1 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+            <span>Guía rápida</span>
+          </button>
+        </div>
+
+        <!-- Selector de Tema Visual -->
+        <div class="more-setting-block">
+          <span class="more-setting-label">Apariencia del cuaderno</span>
+          <div class="more-segmented-group" role="group" aria-label="Tema visual">
+            <button class="more-seg-btn" data-mobile-theme="sepia">Cálido</button>
+            <button class="more-seg-btn" data-mobile-theme="light">Claro</button>
+            <button class="more-seg-btn" data-mobile-theme="dark">Oscuro</button>
+          </div>
+        </div>
+
+        <!-- Tipografía -->
+        <div class="more-setting-block">
+          <span class="more-setting-label">Texto de lectura y escritura</span>
+          <div class="more-font-row">
+            <button class="btn btn-outline btn-sm" id="btn-mobile-font-dec" aria-label="Reducir letra">A-</button>
+            <span class="more-font-size-readout" id="mobile-font-size-label">16 px</span>
+            <button class="btn btn-outline btn-sm" id="btn-mobile-font-inc" aria-label="Aumentar letra">A+</button>
+            <select class="more-font-select" id="mobile-font-family-select" aria-label="Tipo de fuente">
+              <option value="roboto">Roboto</option>
+              <option value="noto">Noto Sans</option>
+              <option value="serif">Serif</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Acciones del Apunte Actual -->
+        <div class="more-setting-block" id="more-current-note-actions">
+          <span class="more-setting-label">Apunte actual</span>
+          <button class="option-action-card" id="btn-more-pdf">
+            <div class="option-card-icon" style="background: rgba(43, 79, 129, 0.14); color: var(--jw-blue);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            </div>
+            <div class="option-card-info">
+              <h4 class="option-card-title">Guardar en PDF / Imprimir</h4>
+              <p class="option-card-desc">Documento limpio con las 4 secciones</p>
+            </div>
+          </button>
+          <button class="option-action-card" id="btn-more-options">
+            <div class="option-card-icon" style="background: rgba(161, 72, 7, 0.14); color: var(--accent-gold);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+            </div>
+            <div class="option-card-info">
+              <h4 class="option-card-title">Más acciones del apunte</h4>
+              <p class="option-card-desc">WhatsApp, Markdown, fijar o eliminar</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL DE GUÍA RÁPIDA: "¿CÓMO USAR TEONOTAS?" -->
   <div class="modal-backdrop hidden" id="guide-modal">
     <div class="modal-dialog guide-dialog" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+      <div class="mobile-sheet-handle" aria-hidden="true"></div>
       <div class="modal-header">
         <div class="modal-title-group">
           <span class="modal-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-1 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
           </span>
           <div>
-            <h3 id="guide-title">Las 4 Secciones de tu Cuaderno de Apuntes</h3>
-            <p class="modal-subtitle">Cómo organizar tus notas de forma clara durante cualquier reunión o asamblea</p>
+            <h3 id="guide-title">Las 4 Secciones de tu Cuaderno</h3>
+            <p class="modal-subtitle">Cómo organizar tus notas durante cualquier reunión o asamblea</p>
           </div>
         </div>
         <button class="modal-close-btn" id="btn-close-guide" aria-label="Cerrar ventana">&times;</button>
@@ -775,41 +842,41 @@
         <div class="guide-steps-grid">
           <div class="guide-step-card">
             <div class="guide-step-num">1</div>
-            <h4 class="guide-step-title">Sección 1: Título y Datos</h4>
+            <h4 class="guide-step-title">Paso 1: Título y Datos</h4>
             <p class="guide-step-desc">
-              Anota el tipo de reunión (Fin de semana, Vida y Ministerio, Asamblea), el tema del discurso, el discursante y el lugar.
+              Anota el tipo de reunión, tema del discurso, discursante y lugar. Puedes colapsar esta sección al empezar a escribir.
             </p>
           </div>
 
           <div class="guide-step-card">
             <div class="guide-step-num">2</div>
-            <h4 class="guide-step-title">Sección 2: Texto Clave o Base</h4>
+            <h4 class="guide-step-title">Paso 2: Texto Clave o Base</h4>
             <p class="guide-step-desc">
-              Usa el botón <strong>"Escoger Texto Base"</strong> para registrar el versículo temático principal del discurso según la Traducción del Nuevo Mundo.
+              Usa <strong>"Escoger Texto Base"</strong> para registrar el versículo temático principal según la Traducción del Nuevo Mundo.
             </p>
           </div>
 
           <div class="guide-step-card">
             <div class="guide-step-num">3</div>
-            <h4 class="guide-step-title">Sección 3: Desarrollo del Discurso</h4>
+            <h4 class="guide-step-title">Paso 3: Desarrollo</h4>
             <p class="guide-step-desc">
-              Escribe libremente los argumentos del orador. Usa el botón <strong>"Citar Texto"</strong> cada vez que mencione versículos adicionales.
+              Escribe libremente y toca <strong>"Citar"</strong> en la barra inferior de formato cada vez que el orador lea otro texto bíblico.
             </p>
           </div>
 
           <div class="guide-step-card">
             <div class="guide-step-num">4</div>
-            <h4 class="guide-step-title">Sección 4: Resumen y Aplicación</h4>
+            <h4 class="guide-step-title">Paso 4: Resumen y Aplicación</h4>
             <p class="guide-step-desc">
-              Concluye con las ideas principales aprendidas y la meta personal práctica para poner en práctica esta semana.
+              Concluye con las ideas clave aprendidas y una meta personal práctica para tu semana.
             </p>
           </div>
         </div>
 
-        <div style="background: rgba(74, 109, 167, 0.12); border-left: 4px solid var(--jw-blue); padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.82rem; display: flex; align-items: flex-start; gap: 8px;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon" style="color:var(--jw-blue-light); margin-top:2px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <div class="guide-privacy-banner">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon" style="color:var(--jw-blue); margin-top:2px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           <div>
-            <strong>Almacenamiento y Privacidad:</strong> Toda la información se guarda de forma 100% privada en la memoria local de tu dispositivo (Web LocalStorage). Funciona <strong>completamente sin conexión a internet (offline)</strong> en cualquier Salón del Reino o de Asambleas.
+            <strong>Almacenamiento y Privacidad:</strong> Todo se guarda automáticamente y de forma privada en tu dispositivo. Funciona <strong>sin internet (offline)</strong> en cualquier Salón del Reino o de Asambleas.
           </div>
         </div>
       </div>
@@ -822,12 +889,8 @@
     </div>
   </div>
 
-  <!-- ========================================================
-       PANTALLA SPLASH DE BIENVENIDA CON SALUDO PERSONALIZADO
-       ======================================================== -->
+  <!-- PANTALLA SPLASH DE BIENVENIDA -->
   <div class="splash-screen" id="app-splash" role="dialog" aria-modal="true" aria-label="Pantalla de bienvenida">
-    
-    <!-- EFECTOS DINÁMICOS DETRÁS DE LA VENTANA -->
     <div class="ambient-fx-backdrop" aria-hidden="true">
       <div class="ambient-glow-orb orb-primary"></div>
       <div class="ambient-glow-orb orb-gold"></div>
@@ -837,26 +900,12 @@
       <div class="ambient-light-beam beam-2"></div>
       <div class="ambient-grid-mesh"></div>
       <div class="ambient-particles-layer">
-        <span class="particle p-1"></span>
-        <span class="particle p-2"></span>
-        <span class="particle p-3"></span>
-        <span class="particle p-4"></span>
-        <span class="particle p-5"></span>
-        <span class="particle p-6"></span>
-        <span class="particle p-7"></span>
-        <span class="particle p-8"></span>
-        <span class="particle p-9"></span>
-        <span class="particle p-10"></span>
-        <span class="particle p-11"></span>
-        <span class="particle p-12"></span>
-        <span class="particle p-13"></span>
-        <span class="particle p-14"></span>
+        <span class="particle p-1"></span><span class="particle p-2"></span><span class="particle p-3"></span><span class="particle p-4"></span><span class="particle p-5"></span><span class="particle p-6"></span><span class="particle p-7"></span><span class="particle p-8"></span>
       </div>
     </div>
 
     <div class="splash-card glass-luxury">
       <div class="card-border-glow"></div>
-
       <div class="splash-emblem-wrapper">
         <div class="splash-glow"></div>
         <div class="splash-glow-outer"></div>
@@ -882,44 +931,22 @@
         <span class="splash-loading-status" id="splash-loading-status">Preparando tu cuaderno de notas...</span>
       </div>
 
-      <button class="btn-skip-splash" id="btn-skip-splash" title="Saltar introducción" style="display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+      <button class="btn-skip-splash" id="btn-skip-splash" title="Saltar introducción">
         <span>Continuar al Inicio</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </button>
     </div>
   </div>
 
-  <!-- ========================================================
-       MODAL DE PRIMER USO: REGISTRO DE NOMBRE PERSONALIZADO
-       ======================================================== -->
+  <!-- MODAL DE PRIMER USO: REGISTRO DE NOMBRE PERSONALIZADO -->
   <div class="modal-backdrop hidden" id="onboarding-modal" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
-    
-    <!-- EFECTOS DINÁMICOS DETRÁS DE LA VENTANA -->
     <div class="ambient-fx-backdrop" aria-hidden="true">
       <div class="ambient-glow-orb orb-primary"></div>
       <div class="ambient-glow-orb orb-gold"></div>
-      <div class="ambient-glow-orb orb-teal"></div>
-      <div class="ambient-glow-orb orb-purple"></div>
-      <div class="ambient-light-beam beam-1"></div>
-      <div class="ambient-light-beam beam-2"></div>
-      <div class="ambient-grid-mesh"></div>
-      <div class="ambient-particles-layer">
-        <span class="particle p-1"></span>
-        <span class="particle p-2"></span>
-        <span class="particle p-3"></span>
-        <span class="particle p-4"></span>
-        <span class="particle p-5"></span>
-        <span class="particle p-6"></span>
-        <span class="particle p-7"></span>
-        <span class="particle p-8"></span>
-        <span class="particle p-9"></span>
-        <span class="particle p-10"></span>
-      </div>
     </div>
 
     <div class="modal-dialog onboarding-dialog glass-luxury">
       <div class="card-border-glow"></div>
-
       <div class="onboarding-hero-header">
         <div class="onboarding-icon-ring">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
@@ -932,52 +959,43 @@
         <div class="onboarding-input-group">
           <label for="onboarding-name-input" class="onboarding-label">
             <span style="display:inline-flex; align-items:center; gap:5px;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon" style="color:#0f172a;"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
               <strong>¿Cómo te llamas?</strong>
             </span>
             <small>Te saludaremos con tu nombre cada vez que abras la aplicación.</small>
           </label>
-          <input 
-            type="text" 
-            id="onboarding-name-input" 
-            class="onboarding-input" 
-            placeholder="Escribe tu nombre o apodo (ej: Daniel, Débora, Hno. Ruiz)..." 
-            maxlength="35"
-            autocomplete="name"
-          >
+          <input type="text" id="onboarding-name-input" class="onboarding-input" placeholder="Escribe tu nombre o apodo (ej: Sara, Daniel)..." maxlength="35" autocomplete="name">
           <div class="onboarding-error-msg hidden" id="onboarding-error">Por favor, escribe tu nombre o apodo para continuar.</div>
         </div>
 
         <div class="onboarding-features-list">
           <div class="onboarding-feature-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon" style="color:var(--jw-blue-light); margin-top:2px;"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            <div><strong>Estructurado en 4 Secciones:</strong> Título, Texto Base, Desarrollo y Aplicación Personal.</div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <div><strong>4 Secciones Claras:</strong> Datos, Texto Base, Desarrollo y Resumen.</div>
           </div>
           <div class="onboarding-feature-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon" style="color:var(--accent-gold); margin-top:2px;"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-            <div><strong>Selector Bíblico de la TNM:</strong> Libros, capítulos y versículos exactos según JW.ORG.</div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <div><strong>Selector Bíblico TNM:</strong> Libros, capítulos y versículos según JW.ORG.</div>
           </div>
           <div class="onboarding-feature-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon" style="color:var(--accent-teal); margin-top:2px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <div><strong>100% Privado y Offline:</strong> No requiere internet en el Salón; todo se guarda en tu propio dispositivo.</div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <div><strong>100% Privado y Offline:</strong> Todo se guarda en tu dispositivo sin requerir internet.</div>
           </div>
         </div>
 
         <div class="modal-footer" style="padding: 0; margin-top: 1.25rem;">
-          <button type="submit" class="btn btn-primary btn-shine-luxury" id="btn-submit-onboarding" style="width: 100%; padding: 0.85rem; font-size: 0.98rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+          <button type="submit" class="btn btn-primary btn-shine-luxury" id="btn-submit-onboarding" style="width: 100%; padding: 0.85rem; font-size: 0.98rem; font-weight: 700;">
             <span>Comenzar a usar TeoNotas</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ========================================================
-       MODAL PARA EDITAR EL NOMBRE DEL USUARIO
-       ======================================================== -->
+  <!-- MODAL PARA EDITAR EL NOMBRE DEL USUARIO -->
   <div class="modal-backdrop hidden" id="edit-name-modal" role="dialog" aria-modal="true" aria-labelledby="edit-name-title">
     <div class="modal-dialog" style="max-width: 420px;">
+      <div class="mobile-sheet-handle" aria-hidden="true"></div>
       <div class="modal-header">
         <div class="modal-title-group">
           <span class="modal-icon">
@@ -993,16 +1011,8 @@
 
       <div class="modal-body">
         <form id="edit-name-form" onsubmit="return false;" style="display: flex; flex-direction: column; gap: 0.6rem;">
-          <label for="edit-user-name-input" style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;">
-            Tu Nombre o Apodo:
-          </label>
-          <input 
-            type="text" 
-            id="edit-user-name-input" 
-            style="width: 100%; padding: 0.65rem 0.85rem; background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-md); color: var(--text-primary); font-size: 0.95rem;" 
-            maxlength="35"
-            placeholder="Ej: Daniel, Débora, Hno. Ruiz"
-          >
+          <label for="edit-user-name-input" style="font-size: 0.85rem; font-weight: 600;">Tu Nombre o Apodo:</label>
+          <input type="text" id="edit-user-name-input" maxlength="35" placeholder="Ej: Sara, Daniel, Hno. Ruiz">
           <div class="onboarding-error-msg hidden" id="edit-name-error">El nombre no puede estar vacío.</div>
         </form>
       </div>
@@ -1014,77 +1024,71 @@
     </div>
   </div>
 
-  <!-- ========================================================
-       MODAL / ACTION SHEET DE OPCIONES DE LA NOTA
-       ======================================================== -->
+  <!-- MODAL / ACTION SHEET DE OPCIONES DE LA NOTA -->
   <div class="modal-backdrop hidden" id="note-options-modal" role="dialog" aria-modal="true" aria-labelledby="note-options-title">
     <div class="modal-dialog note-options-dialog" style="max-width: 440px;">
-      <div class="modal-header" style="border-bottom: 1px solid var(--border-subtle); padding: 0.85rem 1rem;">
+      <div class="mobile-sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
         <div class="modal-title-group">
           <span class="modal-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
           </span>
           <div>
-            <h3 id="note-options-title" style="font-size: 1.05rem; font-weight: 700;">Opciones del Apunte</h3>
-            <p class="modal-subtitle" style="font-size: 0.78rem;">Exportar, compartir o gestionar esta reunión</p>
+            <h3 id="note-options-title">Opciones del Apunte</h3>
+            <p class="modal-subtitle">Exportar, compartir o gestionar esta reunión</p>
           </div>
         </div>
         <button class="modal-close-btn" id="btn-close-note-options" aria-label="Cerrar">&times;</button>
       </div>
 
       <div class="modal-body" style="padding: 0.75rem 1rem; display: flex; flex-direction: column; gap: 0.55rem;">
-        <!-- Opción 1: Imprimir / Guardar en PDF -->
         <button class="option-action-card" id="btn-modal-print-pdf">
-          <div class="option-card-icon" style="background: rgba(74, 109, 167, 0.15); color: var(--jw-blue-light);">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <div class="option-card-icon" style="background: rgba(43, 79, 129, 0.14); color: var(--jw-blue);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
           </div>
           <div class="option-card-info">
             <h4 class="option-card-title">Guardar en PDF / Imprimir</h4>
-            <p class="option-card-desc">Crea un documento limpio con las 4 secciones listo para guardar o imprimir.</p>
+            <p class="option-card-desc">Crea un documento limpio con las 4 secciones.</p>
           </div>
           <span class="option-card-arrow">›</span>
         </button>
 
-        <!-- Opción 2: Copiar Resumen Formateado -->
         <button class="option-action-card" id="btn-modal-copy-summary">
-          <div class="option-card-icon" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <div class="option-card-icon" style="background: rgba(16, 185, 129, 0.14); color: #059669;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           </div>
           <div class="option-card-info">
             <h4 class="option-card-title">Copiar para WhatsApp</h4>
-            <p class="option-card-desc">Copia el título, orador, texto base y resumen listos para compartir.</p>
+            <p class="option-card-desc">Copia título, orador, texto base y resumen.</p>
           </div>
           <span class="option-card-arrow">›</span>
         </button>
 
-        <!-- Opción 3: Exportar Markdown -->
         <button class="option-action-card" id="btn-modal-export-md">
-          <div class="option-card-icon" style="background: rgba(124, 58, 237, 0.15); color: #a78bfa;">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <div class="option-card-icon" style="background: rgba(124, 58, 237, 0.14); color: var(--accent-purple);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           </div>
           <div class="option-card-info">
             <h4 class="option-card-title">Descargar archivo Markdown (.md)</h4>
-            <p class="option-card-desc">Guarda un archivo de texto con todo el contenido estructurado.</p>
+            <p class="option-card-desc">Guarda un archivo de texto estructurado.</p>
           </div>
           <span class="option-card-arrow">›</span>
         </button>
 
-        <!-- Opción 4: Fijar / Desfijar -->
         <button class="option-action-card" id="btn-modal-pin-note">
-          <div class="option-card-icon" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24;">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <div class="option-card-icon" style="background: rgba(161, 72, 7, 0.14); color: var(--accent-gold);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           </div>
           <div class="option-card-info">
             <h4 class="option-card-title" id="modal-pin-text">Fijar apunte al inicio</h4>
-            <p class="option-card-desc">Mantén este apunte visible en la parte superior del catálogo.</p>
+            <p class="option-card-desc">Mantén este apunte arriba del catálogo.</p>
           </div>
           <span class="option-card-arrow">›</span>
         </button>
 
-        <!-- Opción 5: Eliminar Nota -->
         <button class="option-action-card danger" id="btn-modal-delete-note">
-          <div class="option-card-icon" style="background: rgba(244, 63, 94, 0.15); color: #f43f5e;">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+          <div class="option-card-icon" style="background: rgba(225, 29, 72, 0.14); color: var(--accent-rose);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
           </div>
           <div class="option-card-info">
             <h4 class="option-card-title" style="color: var(--accent-rose);">Eliminar este apunte</h4>
@@ -1094,8 +1098,8 @@
         </button>
       </div>
 
-      <div class="modal-footer" style="padding: 0.65rem 1rem; border-top: 1px solid var(--border-subtle);">
-        <button class="btn btn-outline" id="btn-modal-close-options" style="width: 100%; min-height: 42px;">Cerrar</button>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="btn-modal-close-options" style="width: 100%; min-height: 44px;">Cerrar</button>
       </div>
     </div>
   </div>

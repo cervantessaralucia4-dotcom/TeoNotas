@@ -68,22 +68,29 @@ export class NoteEditor {
     };
 
     // Eventos Sección 1: Título y Datos
-    this.titleInput.addEventListener('input', triggerAutoSave);
-    this.speakerInput.addEventListener('input', triggerAutoSave);
-    this.locationInput.addEventListener('input', triggerAutoSave);
-    this.dateInput.addEventListener('change', triggerAutoSave);
+    const handleSec1Change = () => {
+      this.updateAccordionSummaries();
+      triggerAutoSave();
+    };
+    this.titleInput.addEventListener('input', handleSec1Change);
+    this.speakerInput.addEventListener('input', handleSec1Change);
+    this.locationInput.addEventListener('input', handleSec1Change);
+    this.dateInput.addEventListener('change', handleSec1Change);
     this.meetingTypeSelect.addEventListener('change', () => {
       this.updateTypeBadgeStyle();
+      this.updateAccordionSummaries();
       triggerAutoSave();
     });
 
     // Eventos Sección 2: Texto Clave
     this.keyScriptureRef.addEventListener('input', () => {
       this.extractAndUpdateScriptures();
+      this.updateAccordionSummaries();
       triggerAutoSave();
     });
     this.keyScriptureText.addEventListener('input', () => {
       this.autoExpandTextarea(this.keyScriptureText);
+      this.updateAccordionSummaries();
       triggerAutoSave();
     });
 
@@ -96,7 +103,18 @@ export class NoteEditor {
       this.keyScriptureText.value = '';
       this.autoExpandTextarea(this.keyScriptureText);
       this.extractAndUpdateScriptures();
+      this.updateAccordionSummaries();
       triggerAutoSave();
+    });
+
+    // Acordeones colapsables de Secciones 1, 2 y 4
+    document.querySelectorAll('.section-accordion-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sec = btn.closest('.accordion-section');
+        if (!sec) return;
+        const isExpanded = sec.getAttribute('data-expanded') !== 'false';
+        this.setSectionExpanded(sec.id, !isExpanded);
+      });
     });
 
     // Eventos Sección 3: Desarrollo del Discurso
@@ -160,10 +178,12 @@ export class NoteEditor {
     // Eventos Sección 4: Resumen y Aplicación Personal
     this.summaryInput.addEventListener('input', () => {
       this.autoExpandTextarea(this.summaryInput);
+      this.updateAccordionSummaries();
       triggerAutoSave();
     });
     this.applicationInput.addEventListener('input', () => {
       this.autoExpandTextarea(this.applicationInput);
+      this.updateAccordionSummaries();
       triggerAutoSave();
     });
 
@@ -176,18 +196,121 @@ export class NoteEditor {
       }
     });
 
-    // Eliminar tarjetas bíblicas
+    // Interacciones dentro de tarjetas bíblicas (colapsar/expandir, menú ⋯, copiar, editar, quitar)
     this.contentArea.addEventListener('click', (e) => {
-      const removeBtn = e.target.closest('.btn-remove-quote');
-      if (removeBtn) {
-        const card = removeBtn.closest('.bible-quote-card');
-        if (card) {
-          card.remove();
-          this.extractAndUpdateScriptures();
-          triggerAutoSave();
+      const card = e.target.closest('.bible-quote-card');
+
+      // Cerrar otros popovers abiertos si el clic no es en el botón ⋯ de esta tarjeta
+      if (!e.target.closest('.btn-quote-menu')) {
+        this.closeQuoteMenus(card);
+      }
+
+      if (!card) return;
+
+      // 1. Expandir o colapsar cita
+      if (e.target.closest('.quote-ref-btn') || e.target.closest('.btn-toggle-quote')) {
+        e.preventDefault();
+        const isCollapsed = card.getAttribute('data-collapsed') === 'true';
+        card.setAttribute('data-collapsed', isCollapsed ? 'false' : 'true');
+        triggerAutoSave();
+        return;
+      }
+
+      // 2. Abrir menú contextual "⋯"
+      const menuBtn = e.target.closest('.btn-quote-menu');
+      if (menuBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const popover = card.querySelector('.quote-card-popover');
+        const willOpen = popover && !popover.classList.contains('open');
+        this.closeQuoteMenus();
+        if (popover && willOpen) {
+          popover.classList.add('open');
+          menuBtn.setAttribute('aria-expanded', 'true');
         }
+        return;
+      }
+
+      // 3. Editar texto de la cita
+      if (e.target.closest('.btn-quote-edit')) {
+        e.preventDefault();
+        this.closeQuoteMenus();
+        card.setAttribute('data-collapsed', 'false');
+        const qText = card.querySelector('.quote-text');
+        qText?.focus();
+        return;
+      }
+
+      // 4. Copiar referencia y texto
+      if (e.target.closest('.btn-quote-copy')) {
+        e.preventDefault();
+        this.closeQuoteMenus();
+        const ref = card.getAttribute('data-ref') || '';
+        const text = card.querySelector('.quote-text')?.innerText?.trim() || '';
+        const payload = text ? `${ref} (TNM): ${text}` : `${ref} (TNM)`;
+        navigator.clipboard?.writeText(payload).then(() => {
+          this.showToast(`Copiado: ${ref}`);
+        });
+        return;
+      }
+
+      // 5. Quitar cita (soporte legado .btn-remove-quote dentro del menú o directo)
+      if (e.target.closest('.btn-remove-quote')) {
+        e.preventDefault();
+        card.remove();
+        this.extractAndUpdateScriptures();
+        triggerAutoSave();
       }
     });
+
+    // Cerrar popovers de citas al tocar fuera del editor
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.bible-quote-card')) {
+        this.closeQuoteMenus();
+      }
+    });
+  }
+
+  closeQuoteMenus(exceptCard = null) {
+    this.contentArea.querySelectorAll('.quote-card-popover.open').forEach(pop => {
+      if (exceptCard && exceptCard.contains(pop)) return;
+      pop.classList.remove('open');
+      pop.closest('.bible-quote-card')?.querySelector('.btn-quote-menu')?.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  setSectionExpanded(sectionId, expanded) {
+    const sec = document.getElementById(sectionId);
+    if (!sec) return;
+    sec.setAttribute('data-expanded', expanded ? 'true' : 'false');
+    const trigger = sec.querySelector('.section-accordion-trigger');
+    if (trigger) trigger.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+  }
+
+  updateAccordionSummaries() {
+    const s1 = document.getElementById('sec1-preview-summary');
+    if (s1) {
+      const title = this.titleInput?.value?.trim();
+      const speaker = this.speakerInput?.value?.trim();
+      const parts = [title || 'Sin título', speaker].filter(Boolean);
+      s1.textContent = parts.join(' · ');
+    }
+
+    const s2 = document.getElementById('sec2-preview-summary');
+    if (s2) {
+      const ref = this.keyScriptureRef?.value?.trim();
+      s2.textContent = ref || 'Sin texto base';
+    }
+
+    const s4 = document.getElementById('sec4-preview-summary');
+    if (s4) {
+      const hasSum = Boolean(this.summaryInput?.value?.trim());
+      const hasApp = Boolean(this.applicationInput?.value?.trim());
+      if (hasSum && hasApp) s4.textContent = 'Resumen y meta completados';
+      else if (hasSum) s4.textContent = 'Con resumen';
+      else if (hasApp) s4.textContent = 'Con aplicación personal';
+      else s4.textContent = 'Pendiente';
+    }
   }
 
   saveSelection() {
@@ -371,9 +494,93 @@ export class NoteEditor {
   setKeyScripture({ citation, text }) {
     this.keyScriptureRef.value = citation || '';
     this.keyScriptureText.value = text || '';
+    this.autoExpandTextarea(this.keyScriptureText);
+    this.setSectionExpanded('sec-card-2', true);
     this.extractAndUpdateScriptures();
+    this.updateAccordionSummaries();
     this.saveCurrentNote();
     this.showToast(`Texto base asignado: ${citation}`);
+  }
+
+  buildQuoteCardElement({ citation, text = '', collapsed = false }) {
+    const cleanText = (text || '').trim();
+    const isCollapsed = collapsed || !cleanText;
+    const quoteCard = document.createElement('div');
+    quoteCard.className = 'bible-quote-card';
+    quoteCard.setAttribute('data-ref', citation);
+    quoteCard.setAttribute('data-collapsed', isCollapsed ? 'true' : 'false');
+    quoteCard.setAttribute('contenteditable', 'false');
+    quoteCard.innerHTML = `
+      <div class="quote-header">
+        <button type="button" class="quote-ref-btn" title="Toca para mostrar u ocultar el texto">
+          ${ICONS.book(14)}
+          <span class="quote-ref-text">${citation}</span>
+          <span class="quote-source-inline">· TNM</span>
+        </button>
+        <div class="quote-actions">
+          <button type="button" class="btn-toggle-quote" aria-label="Expandir o colapsar texto bíblico" title="Expandir / colapsar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <button type="button" class="btn-quote-menu" aria-label="Opciones de la cita" aria-expanded="false" title="Opciones">
+            ${ICONS.more(15)}
+          </button>
+          <div class="quote-card-popover" role="menu">
+            <button type="button" class="quote-pop-item btn-quote-edit" role="menuitem">${ICONS.edit(14)} Editar texto</button>
+            <button type="button" class="quote-pop-item btn-quote-copy" role="menuitem">${ICONS.copy(14)} Copiar cita</button>
+            <button type="button" class="quote-pop-item danger btn-remove-quote" role="menuitem">${ICONS.trash(14)} Quitar cita</button>
+          </div>
+        </div>
+      </div>
+      <p class="quote-text" contenteditable="true">${cleanText ? `"${cleanText.replace(/^"|"$/g, '')}"` : ''}</p>
+    `;
+    return quoteCard;
+  }
+
+  /**
+   * Evita anidar tarjetas de cita o callouts unas dentro de otras.
+   */
+  ensureSafeTopLevelRange() {
+    const sel = window.getSelection();
+    if (!sel || !sel.rangeCount) return;
+    let node = sel.getRangeAt(0).commonAncestorContainer;
+    if (node.nodeType === Node.TEXT_NODE) node = node.parentNode;
+    const enclosingCard = node?.closest?.('.bible-quote-card, .note-callout');
+    if (enclosingCard && this.contentArea.contains(enclosingCard)) {
+      const safeRange = document.createRange();
+      safeRange.setStartAfter(enclosingCard);
+      safeRange.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(safeRange);
+      this.savedRange = safeRange.cloneRange();
+    }
+  }
+
+  /**
+   * Normaliza tarjetas de citas guardadas en versiones anteriores y elimina anidamientos.
+   */
+  normalizeLoadedQuoteCards() {
+    const cards = Array.from(this.contentArea.querySelectorAll('.bible-quote-card'));
+    cards.forEach(card => {
+      // Si estuviera anidada dentro de otra tarjeta, sacarla justo después de la tarjeta padre
+      const parentCard = card.parentElement?.closest('.bible-quote-card');
+      if (parentCard && parentCard.parentNode) {
+        parentCard.parentNode.insertBefore(card, parentCard.nextSibling);
+      }
+
+      const ref = card.getAttribute('data-ref') || card.querySelector('.quote-ref-text, .quote-ref')?.textContent?.replace(/\(TNM\)/gi, '').trim() || 'Cita bíblica';
+      const rawTextEl = card.querySelector('.quote-text');
+      let text = rawTextEl ? rawTextEl.textContent.trim() : '';
+      if (text === '(Texto bíblico citado)') text = '';
+
+      const hadCollapseAttr = card.hasAttribute('data-collapsed');
+      const collapsed = hadCollapseAttr ? card.getAttribute('data-collapsed') === 'true' : !text;
+
+      // Solo reconstruir si aún tiene formato antiguo sin .btn-quote-menu
+      if (!card.querySelector('.btn-quote-menu')) {
+        const upgraded = this.buildQuoteCardElement({ citation: ref, text, collapsed });
+        card.replaceWith(upgraded);
+      }
+    });
   }
 
   /**
@@ -382,23 +589,10 @@ export class NoteEditor {
   insertScripture({ citation, text, style = 'quote' }) {
     this.contentArea.focus();
     this.restoreSelection();
+    this.ensureSafeTopLevelRange();
 
     if (style === 'quote') {
-      const quoteCard = document.createElement('div');
-      quoteCard.className = 'bible-quote-card';
-      quoteCard.setAttribute('data-ref', citation);
-      quoteCard.setAttribute('contenteditable', 'false');
-      quoteCard.innerHTML = `
-        <div class="quote-header">
-          <span class="quote-ref">${ICONS.book(15)} ${citation} (TNM)</span>
-          <div class="quote-actions">
-            <span class="quote-badge">TNM · JW.ORG</span>
-            <button class="btn-remove-quote" title="Quitar de la nota">&times;</button>
-          </div>
-        </div>
-        <p class="quote-text" contenteditable="true">${text ? `"${text}"` : '<em>(Texto bíblico citado)</em>'}</p>
-      `;
-
+      const quoteCard = this.buildQuoteCardElement({ citation, text, collapsed: !text });
       this.insertNodeAtCursor(quoteCard);
 
       const p = document.createElement('p');
@@ -411,6 +605,7 @@ export class NoteEditor {
       const sel = window.getSelection();
       sel.removeAllRanges();
       sel.addRange(range);
+      this.savedRange = range.cloneRange();
 
     } else if (style === 'chip') {
       const chip = document.createElement('span');
@@ -551,6 +746,7 @@ export class NoteEditor {
 
     // SECCIÓN 3: Desarrollo
     this.contentArea.innerHTML = note.content || '<p></p>';
+    this.normalizeLoadedQuoteCards();
 
     // SECCIÓN 4: Resumen y Aplicación
     this.summaryInput.value = note.summary || '';
@@ -561,6 +757,15 @@ export class NoteEditor {
     this.autoExpandTextarea(this.summaryInput);
     this.autoExpandTextarea(this.applicationInput);
 
+    // En móvil, colapsar Datos/Base/Resumen si la nota ya tiene contenido para priorizar lectura
+    if (window.innerWidth <= 768) {
+      const hasMeta = Boolean(note.title && note.title !== 'Apunte sin título');
+      this.setSectionExpanded('sec-card-1', !hasMeta);
+      this.setSectionExpanded('sec-card-2', !Boolean(note.keyScripture?.ref && hasMeta));
+      this.setSectionExpanded('sec-card-4', true);
+    }
+
+    this.updateAccordionSummaries();
     this.updateTypeBadgeStyle();
     this.extractAndUpdateScriptures();
     this.showSavedStatus();
@@ -608,8 +813,10 @@ export class NoteEditor {
       this.saveStatusEl.className = 'save-status saving';
     }
     if (this.mobileSaveStatusEl) {
-      this.mobileSaveStatusEl.innerHTML = `<span>Guardando...</span>`;
-      this.mobileSaveStatusEl.className = 'sec-save-pill saving';
+      this.mobileSaveStatusEl.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`;
+      this.mobileSaveStatusEl.className = 'mobile-save-icon saving';
+      this.mobileSaveStatusEl.setAttribute('aria-label', 'Guardando cambios');
+      this.mobileSaveStatusEl.title = 'Guardando...';
     }
   }
 
@@ -619,8 +826,10 @@ export class NoteEditor {
       this.saveStatusEl.className = 'save-status saved';
     }
     if (this.mobileSaveStatusEl) {
-      this.mobileSaveStatusEl.innerHTML = `${ICONS.check(12)} <span>Guardado</span>`;
-      this.mobileSaveStatusEl.className = 'sec-save-pill saved';
+      this.mobileSaveStatusEl.innerHTML = ICONS.check(16);
+      this.mobileSaveStatusEl.className = 'mobile-save-icon saved';
+      this.mobileSaveStatusEl.setAttribute('aria-label', 'Estado de guardado: Guardado');
+      this.mobileSaveStatusEl.title = 'Guardado automáticamente';
     }
   }
 

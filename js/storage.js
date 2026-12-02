@@ -134,18 +134,18 @@ export class StorageService {
   static getSettings() {
     try {
       if (typeof localStorage === 'undefined') {
-        return { theme: 'dark', fontSize: '16px', fontFamily: 'roboto', autoSave: true };
+        return { theme: 'sepia', fontSize: '16px', fontFamily: 'roboto', autoSave: true };
       }
       const data = localStorage.getItem(SETTINGS_KEY);
       return data ? JSON.parse(data) : { 
-        theme: 'dark', 
+        theme: 'sepia', 
         fontSize: '16px', 
         fontFamily: 'roboto',
         autoSave: true 
       };
     } catch (e) {
       return { 
-        theme: 'dark', 
+        theme: 'sepia', 
         fontSize: '16px', 
         fontFamily: 'roboto',
         autoSave: true 

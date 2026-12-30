@@ -2,6 +2,8 @@
   "name": "teonotas-web",
   "version": "2.0.0",
   "description": "TeoNotas 2.0 — Aplicación Web Progresiva (PWA) offline para apuntes de reuniones, asambleas y estudio bíblico",
+  "author": "Sara Cervantes",
+  "license": "UNLICENSED",
   "private": true,
   "type": "module",
   "scripts": {

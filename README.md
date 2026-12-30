@@ -6,7 +6,7 @@
 
 **Tu cuaderno digital sereno, privado y 100 % offline para tomar apuntes en reuniones, discursos, asambleas y estudio bíblico personal.**
 
-`v2.0.0` · **Web App & PWA Instalable** · **IndexedDB Local** · **Reconocimiento de Citas Bíblicas** · **Exportación PDF y Excel**
+`v2.0.0` · **Web App & PWA Instalable** · **IndexedDB Local** · **Reconocimiento de Citas Bíblicas** · **Exportación PDF y Excel** · **© 2026 Sara Cervantes**
 
 </div>
 
@@ -103,3 +103,11 @@ apuntes-reuniones/
 - **Cero servidores de datos:** tus apuntes, carpetas y favoritos nunca salen de tu dispositivo.
 - **Protección de entrada:** sanitización segura de contenido en el editor y cabeceras de seguridad HTTP (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`) en `server.js`.
 - **Enlaces externos explícitos:** únicamente se conecta a `jw.org` cuando decides abrir una cita bíblica para leerla.
+
+---
+
+## Autoría, propiedad y licencia
+
+- **Autora y propietaria:** **Sara Cervantes** (`@cervantessaralucia4-dotcom`)
+- **Derechos:** **Copyright © 2026 Sara Cervantes. Todos los derechos reservados.**
+- El código fuente, diseño y recursos de **TeoNotas** son propiedad exclusiva de su autora y no cuentan con licencia de redistribución ni republicación por terceros sin autorización expresa. Consulta el archivo completo en [LICENSE](LICENSE).

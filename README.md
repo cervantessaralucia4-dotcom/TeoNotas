@@ -69,10 +69,7 @@ Luego abre `http://127.0.0.1:3000` en tu navegador (en Windows también puedes h
 
 ## Instalar como PWA en iPhone / iPad (iOS Safari) y Android Web
 
-El repositorio incluye [deploy-pages.yml](.github/workflows/deploy-pages.yml) para publicar automáticamente la versión web estática por HTTPS mediante **GitHub Pages**:
+Al estar desplegada por **HTTPS** (por ejemplo en **Vercel**):
 
-1. En GitHub (`Settings → Pages`), selecciona **Source: GitHub Actions**.
-2. Al ejecutarse el flujo, la aplicación quedará publicada en:  
-   `https://cervantessaralucia4-dotcom.github.io/TeoNotas/`
-3. Ábrela en **Safari** (iPhone / iPad) y toca **Compartir → «Agregar a pantalla de inicio»** (o en Chrome Android **«Instalar aplicación»**).
-4. Funcionará como aplicación web independiente y guardará tus notas localmente en tu dispositivo sin necesidad de conexión.
+1. Abre la URL de tu despliegue en **Safari** (iPhone / iPad) y toca **Compartir → «Agregar a pantalla de inicio»** (o en Chrome Android **«Instalar aplicación»**).
+2. Funcionará como aplicación web independiente y guardará tus notas localmente en tu dispositivo (`IndexedDB`) sin necesidad de conexión.

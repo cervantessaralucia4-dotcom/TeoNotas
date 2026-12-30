@@ -1,7 +1,7 @@
 @echo off
-title TeoNotas - Cuaderno de Reuniones y Asambleas
+title TeoNotas 2.0 - Cuaderno de Reuniones y Asambleas
 echo =======================================================
-echo          TeoNotas - Servidor de Aplicacion
+echo        TeoNotas 2.0 - Servidor de Aplicacion
 echo =======================================================
 echo.
 echo Iniciando servidor en http://localhost:3000 ...

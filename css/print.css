@@ -1,0 +1,39 @@
+/* ==========================================================================
+   TeoNotas 2.0 — Estilos de Impresión / Exportación PDF
+   ========================================================================== */
+
+@media print {
+  .app-sidebar,
+  .app-topbar,
+  .mobile-bottom-nav,
+  .editor-top-bar,
+  .editor-toolbar,
+  .toast-container,
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  html,
+  body,
+  .app-shell,
+  .app-main,
+  .app-views-container {
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+    background: #FFFFFF !important;
+    color: #202938 !important;
+  }
+
+  .view-section {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .editor-card {
+    border: 1px solid #D5DCE4 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    margin-bottom: 12pt !important;
+  }
+}

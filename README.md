@@ -1,113 +1,78 @@
-# TeoNotas - Cuaderno de Apuntes para Reuniones y Asambleas
+# TeoNotas 2.0 (Web / PWA)
 
-Una aplicación web moderna, rápida y elegante diseñada especialmente para tomar apuntes edificantes durante **reuniones cristianas, asambleas de circuito, asambleas regionales y adoración en familia**, con un **selector interactivo de textos de la Traducción del Nuevo Mundo (TNM)** y almacenamiento 100% privado y offline.
-
----
-
-## Características Principales
-
-### 1. Arquitectura de Cuaderno en 4 Secciones
-El área de toma de notas está estructurada en 4 bloques claros para facilitar el orden durante el discurso:
-1. **Sección 1: Título y Datos de la Reunión:**
-   - Tipo de reunión con selector temático.
-   - Tema del discurso o título.
-   - Discursante/Orador, Fecha y Salón del Reino o de Asambleas.
-   - Acciones: Fijar nota, Copiar resumen para WhatsApp, Imprimir/PDF, Exportar Markdown y Eliminar.
-2. **Sección 2: Texto Clave o Base:**
-   - Cita bíblica principal del discurso.
-   - Botón directo para seleccionar el texto base con la TNM.
-   - Área para el texto bíblico transcrito o leído.
-3. **Sección 3: Desarrollo del Discurso o Tema:**
-   - Hoja amplia para escribir argumentos, explicaciones y puntos clave.
-   - Barra de herramientas: Encabezados (H2, H3), estilos (Negrita, Cursiva, Subrayado), listas con viñetas/numeradas y paleta de resaltadores.
-   - Controles tipográficos: Ajuste de tamaño de fuente (A-, A+) y fuentes inspiradas en JW.ORG (Roboto, Noto Sans, Merriweather).
-   - Botón de cita rápida (`Ctrl+Alt+B`): Inserta tarjetas de cita bíblica dentro de los apuntes.
-4. **Sección 4: Resumen y Aplicación Personal:**
-   - **4.1 Resumen del Discurso:** Síntesis de las 2 o 3 ideas principales enseñadas por el orador.
-   - **4.2 Aplicación Personal:** Meta práctica para poner en práctica en la vida diaria, el ministerio o la familia.
+**TeoNotas 2.0** es una aplicación web progresiva (**PWA**) diseñada para tomar apuntes organizados durante reuniones, discursos, asambleas y estudio bíblico personal, con funcionamiento **100 % offline**, compatible con navegadores de escritorio, Android y **iPhone / iPad (Safari)**, sin depender de instalación nativa ni servidores externos.
 
 ---
 
-### 2. Selector Bíblico Interactivo (TNM - JW.ORG)
-- **Filtro guiado en 3 pasos:**
-  - **Paso 1: Libro:** Los 66 libros canónicos de la Traducción del Nuevo Mundo, con pestañas para *Todos (66)*, *Escrituras Hebreas (39)* y *Escrituras Griegas (27)*, más buscador predictivo.
-  - **Paso 2: Capítulo:** Cuadrícula táctil con la cantidad exacta de capítulos de cada libro.
-  - **Paso 3: Versículo(s):** Muestra **únicamente la cantidad real de versículos** que tiene el capítulo seleccionado (evita errores y sobrecarga). Permite selección individual, rangos o capítulo completo.
-- **Bandeja de Textos Citados:**
-  - Panel lateral que lista todas las citas bíblicas leídas durante la reunión.
-  - Función para localizar y hacer scroll suave hasta el versículo en el cuaderno con un clic.
+## Funcionalidades principales
+
+- **Dashboard de inicio dinámico:** saludo contextual según la hora del dispositivo, fecha en español, estado real del motor local (`IndexedDB`), accesos rápidos, buscador instantáneo, estadísticas reales y notas recientes.
+- **Editor estructurado en 4 secciones:**
+  1. *Encabezado de la nota* (título, tipo de reunión o estudio, predicador/expositor, fecha, ubicación y texto bíblico principal libre).
+  2. *Desarrollo* con barra de formato (negrita, cursiva, subrayado, listas con viñetas, listas numeradas, deshacer/rehacer), preservación de cursor y sanitización segura.
+  3. *Resumen*.
+  4. *Aplicación personal*.
+  Incluye guardado automático continuo con indicador visual (`Guardando...`, `Guardado`, `Cambios pendientes`, `Error al guardar`), duplicación, favoritos y confirmación antes de eliminar o salir.
+- **Reconocimiento automático de referencias bíblicas (offline):** detecta y valida citas en español de los **66 libros** (nombres completos, variantes con o sin tilde, ordinales y abreviaturas como `Mateo 5:3`, `Salmos 23`, `1 Corintios 13:4-7`, `Mt. 5:3`, `mateo:5:3`) mediante resaltado visual interactivo sin modificar el texto guardado.
+- **Consulta bíblica oficial (TNM rev. 2019):** buscador por cita o selector por libro y capítulo, compatible con *Traducción del Nuevo Mundo (revisión de 2019)* y *Edición de estudio* mediante enlaces oficiales a `jw.org` cuando existe conexión, más historial local de consultas. No almacena ni redistribuye textos bíblicos protegidos.
+- **Mi biblioteca y organización avanzada:** carpetas con color, categorías personalizables, etiquetas múltiples, favoritos, tarjetas o filas, búsqueda instantánea insensible a mayúsculas/acentos y filtros combinables.
+- **Exportación local a PDF y Excel (`.xlsx`):** genera documentos **PDF 1.4** y libros **Excel `.xlsx`** 100 % offline en el navegador a partir de una nota, selección múltiple, carpeta, categoría o favoritas.
+- **Persistencia local e importación automática desde TeoNotas 1.0:** almacena los datos localmente en **IndexedDB** (`teonotas_v2_db`) con esquema relacional y migra de forma automática e idempotente cualquier nota previa guardada en `localStorage` (`teonotas_app_data_v3`, etc.), conservando respaldo intacto. Incluye exportación e importación JSON desde Ajustes.
+- **Diseño adaptable y temas:** temas **Claro**, **Oscuro** y **Sepia**, tipografías *Inter*, *Merriweather* y *Roboto*, navegación inferior optimizada para celulares y tabletas.
 
 ---
 
-### 3. Pantalla de Inicio (Dashboard) y Experiencia Personalizada
-- **Pantalla Splash de Bienvenida:**
-  - Saludo personalizado con tu nombre: *«¡Hola, [Tu Nombre]!»*.
-  - Efectos dinámicos de fondo (*aurora glow, partículas flotantes y orbes de luz*).
-  - Tarjeta translúcida con acabado de cristal perlado (*glassmorphism* claro y luminoso).
-- **Accesos Directos por Reunión:**
-  - Fin de Semana: Discurso Público y La Atalaya.
-  - Entre Semana: Vida y Ministerio Cristianos.
-  - Asamblea de Circuito (1 Día).
-  - Asamblea Regional (3 Días).
-  - Adoración en Familia / Estudio Personal.
-  - Visitas Especiales / Conmemoración.
-- **Tus Apuntes Recientes:** Tarjetas con fecha, orador, lugar y texto clave para reanudar tus notas con un solo toque.
+## Stack tecnológico
+
+- **Frontend / PWA:** HTML5, CSS3 modular (`css/tokens.css`, `base.css`, `components.css`, `layout.css`, `views.css`, `print.css`) y JavaScript ES Modules nativo (cero dependencias ni frameworks externos).
+- **Service Worker:** `sw.js` pre-cachea toda la interfaz para abrir y trabajar sin Internet.
+- **Servidor local:** `server.js` (Node.js nativo, con protección contra *directory traversal* y cabeceras de seguridad).
 
 ---
 
-### 4. Sistema de Iconos Vectoriales SVG Profesionales
-- **Cero emojis del sistema operativo:** Aspecto visual sobrio, uniforme y elegante en cualquier dispositivo (Android, iOS, Windows, Mac).
-- **Iconos limpios y adaptables:** Diseñados con `stroke: currentColor` para adaptarse automáticamente a los 3 modos visuales:
-  - **Modo Noche:** Fondo pizarra oscuro de alto contraste y descanso visual.
-  - **Modo Luz:** Fondo diurno limpio y nítido.
-  - **Modo Sepia:** Tono pergamino cálido para lectura prolongada sin fatiga.
+## Estructura del proyecto
 
----
-
-### 5. Privacidad Total y Funcionamiento Offline
-- **Base de Datos Local (Web LocalStorage):** Todo se almacena exclusivamente en la memoria interna de tu navegador/dispositivo.
-- **Sin necesidad de conexión a internet:** Funciona 100% offline dentro de cualquier Salón del Reino o Salón de Asambleas.
-- **Respaldo y Restauración:** Permite descargar una copia de seguridad en formato `.json` para transferir tus notas entre teléfono, tableta y computadora.
-
----
-
-## Estructura del Proyecto
-
-```
+```text
 apuntes-reuniones/
-├── index.html          # Interfaz principal completa y accesible
-├── css/
-│   └── style.css       # Sistema de diseño, temas visuales y glassmorphism
-├── js/
-│   ├── app.js          # Controlador principal y gestión de vistas
-│   ├── bible-data.js   # Catálogo canónico de la TNM (66 libros, capítulos y versículos)
-│   ├── bible-picker.js # Modal del selector bíblico
-│   ├── editor.js       # Motor del editor en 4 secciones y bandeja de citas
-│   ├── icons.js        # Librería de iconos vectoriales SVG profesionales
-│   └── storage.js      # Servicio de persistencia local (LocalStorage) y exportación
-├── server.js           # Servidor local Node.js ligero (sin dependencias externas)
-├── iniciar.bat         # Lanzador rápido con un clic para Windows
-└── README.md           # Documentación del proyecto
+├── index.html                  # Aplicación SPA / PWA principal
+├── manifest.json               # Manifiesto PWA (iconos, nombre y colores)
+├── sw.js                       # Service Worker offline
+├── server.js                   # Servidor HTTP local (127.0.0.1:3000)
+├── iniciar.bat                 # Arranque rápido en Windows
+├── package.json                # Configuración ES Module y script start
+├── assets/                     # Iconos PNG (192x192, 512x512, apple-touch-icon)
+├── css/                        # Tokens de temas, layout responsive y componentes
+└── js/
+    ├── app.js                  # Arranque, migración y coordinación principal
+    ├── bible/                  # Catálogo (66 libros), normalizador, parser, validador y TNM
+    ├── core/                   # EventBus, repositorios, plataforma Web, sanitización y UIState
+    │   └── storage/            # Esquema IndexedDB, driver, StorageEngine y migración v1->v2
+    ├── editor/                 # Editor enriquecido y resaltado no destructivo de citas
+    ├── export/                 # Generación local offline de PDF 1.4, XLSX y ZIP
+    └── ui/                     # Vistas, biblioteca, consulta bíblica, tarjetas y modales
 ```
 
 ---
 
-## Cómo Iniciar la Aplicación
+## Cómo iniciar en computadora
 
-### Opción 1: Con doble clic en Windows
-Haz doble clic en `iniciar.bat`. Se abrirá automáticamente en tu navegador predeterminado en `http://localhost:3000`.
+Requisitos: **Node.js** (v18 o superior recomendado). No requiere `npm install`.
 
-### Opción 2: Con Node.js
 ```bash
-node server.js
+cd apuntes-reuniones
+npm start
 ```
-Abre en tu navegador `http://localhost:3000`.
 
-### Opción 3: Directamente en el navegador (Sin servidor)
-Haz doble clic sobre `index.html` para abrirlo directamente en Chrome, Edge, Safari o Firefox.
+Luego abre `http://127.0.0.1:3000` en tu navegador (en Windows también puedes hacer doble clic en `iniciar.bat`).
 
 ---
 
-## Licencia y Uso
-Diseñado para uso personal y para la edificación espiritual en las reuniones y asambleas cristianas.
-Basado en las referencias de la *Traducción del Nuevo Mundo de las Santas Escrituras (TNM)* de JW.ORG.
+## Instalar como PWA en iPhone / iPad (iOS Safari) y Android Web
+
+El repositorio incluye [deploy-pages.yml](.github/workflows/deploy-pages.yml) para publicar automáticamente la versión web estática por HTTPS mediante **GitHub Pages**:
+
+1. En GitHub (`Settings → Pages`), selecciona **Source: GitHub Actions**.
+2. Al ejecutarse el flujo, la aplicación quedará publicada en:  
+   `https://cervantessaralucia4-dotcom.github.io/TeoNotas/`
+3. Ábrela en **Safari** (iPhone / iPad) y toca **Compartir → «Agregar a pantalla de inicio»** (o en Chrome Android **«Instalar aplicación»**).
+4. Funcionará como aplicación web independiente y guardará tus notas localmente en tu dispositivo sin necesidad de conexión.

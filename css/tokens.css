@@ -1,0 +1,202 @@
+/* ==========================================================================
+   TeoNotas 2.0 — Design Tokens (Colores, Tipografía, Espaciados, Radios, Sombras)
+   ========================================================================== */
+
+:root {
+  /* Tipografía */
+  --font-ui: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-reading: 'Merriweather', Georgia, 'Times New Roman', serif;
+  --font-compat: 'Roboto', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --font-editor-content: var(--font-reading);
+
+  /* Escala tipográfica base ajustable */
+  --font-size-xs: 0.75rem;     /* 12px */
+  --font-size-sm: 0.875rem;    /* 14px */
+  --font-size-md: 1rem;        /* 16px */
+  --font-size-lg: 1.125rem;    /* 18px */
+  --font-size-xl: 1.375rem;    /* 22px */
+  --font-size-2xl: 1.75rem;    /* 28px */
+  --font-size-note: 17px;
+  --line-height-ui: 1.45;
+  --line-height-reading: 1.72;
+
+  /* Espaciados */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+
+  /* Radios de bordes */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Dimensiones de layout */
+  --sidebar-width: 248px;
+  --header-height: 60px;
+  --bottom-nav-height: 64px;
+  --touch-min: 44px;
+  --content-max-width: 1120px;
+  --reading-max-width: 760px;
+
+  /* Viewport dinámico móvil */
+  --vv-height: 100dvh;
+  --vv-offset-top: 0px;
+
+  /* Transiciones */
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-fast: 0.16s var(--ease-standard);
+  --transition-normal: 0.24s var(--ease-standard);
+
+  /* Capas (z-index) */
+  --z-header: 100;
+  --z-sidebar: 120;
+  --z-bottom-nav: 130;
+  --z-dropdown: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+}
+
+/* --------------------------------------------------------------------------
+   TEMA CLARO (por defecto)
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  --bg-main: #F7F8FA;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #F1F4F8;
+  --bg-surface-hover: #EDF1F6;
+  --bg-surface-active: #E4EAF2;
+
+  --color-primary: #263B57;
+  --color-primary-hover: #1D2E45;
+  --color-primary-soft: rgba(38, 59, 87, 0.09);
+  --color-secondary: #65758B;
+  --color-accent: #C49A62;
+  --color-accent-soft: rgba(196, 154, 98, 0.14);
+  --on-primary: #FFFFFF;
+  --on-accent: #FFFFFF;
+
+  --text-primary: #202938;
+  --text-secondary: #788394;
+  --text-muted: #8C96A6;
+
+  --border-color: #E5E9EF;
+  --border-strong: #CBD3DF;
+
+  --status-success: #2E7D5B;
+  --status-success-soft: rgba(46, 125, 91, 0.12);
+  --status-warning: #B7791F;
+  --status-warning-soft: rgba(183, 121, 31, 0.12);
+  --status-danger: #B83B4B;
+  --status-danger-soft: rgba(184, 59, 75, 0.11);
+
+  --shadow-xs: 0 1px 2px rgba(32, 41, 56, 0.04);
+  --shadow-sm: 0 2px 6px rgba(32, 41, 56, 0.05);
+  --shadow-md: 0 8px 20px rgba(32, 41, 56, 0.07);
+  --shadow-lg: 0 16px 36px rgba(32, 41, 56, 0.11);
+
+  color-scheme: light;
+}
+
+/* --------------------------------------------------------------------------
+   TEMA OSCURO
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  --bg-main: #111827;
+  --bg-surface: #1B2637;
+  --bg-surface-alt: #223044;
+  --bg-surface-hover: #26354B;
+  --bg-surface-active: #2E405A;
+
+  --color-primary: #8FA9CA;
+  --color-primary-hover: #A5BCD9;
+  --color-primary-soft: rgba(143, 169, 202, 0.14);
+  --color-secondary: #A6B1C2;
+  --color-accent: #D2AA72;
+  --color-accent-soft: rgba(210, 170, 114, 0.16);
+  --on-primary: #111827;
+  --on-accent: #111827;
+
+  --text-primary: #F1F4F8;
+  --text-secondary: #A6B1C2;
+  --text-muted: #7F8DA1;
+
+  --border-color: #344154;
+  --border-strong: #46576F;
+
+  --status-success: #58B88C;
+  --status-success-soft: rgba(88, 184, 140, 0.16);
+  --status-warning: #E0A84B;
+  --status-warning-soft: rgba(224, 168, 75, 0.16);
+  --status-danger: #E06C7A;
+  --status-danger-soft: rgba(224, 108, 122, 0.16);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.34);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.45);
+
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   TEMA SEPIA
+   -------------------------------------------------------------------------- */
+[data-theme="sepia"] {
+  --bg-main: #F2E8D5;
+  --bg-surface: #FAF3E6;
+  --bg-surface-alt: #EFE2CB;
+  --bg-surface-hover: #EAE0CC;
+  --bg-surface-active: #E1D2B8;
+
+  --color-primary: #70563D;
+  --color-primary-hover: #5C4530;
+  --color-primary-soft: rgba(112, 86, 61, 0.11);
+  --color-secondary: #887764;
+  --color-accent: #A47B4F;
+  --color-accent-soft: rgba(164, 123, 79, 0.15);
+  --on-primary: #FAF3E6;
+  --on-accent: #FAF3E6;
+
+  --text-primary: #45382D;
+  --text-secondary: #887764;
+  --text-muted: #9D8D7B;
+
+  --border-color: #E2D4BC;
+  --border-strong: #CEBC9E;
+
+  --status-success: #467855;
+  --status-success-soft: rgba(70, 120, 85, 0.13);
+  --status-warning: #A56A24;
+  --status-warning-soft: rgba(165, 106, 36, 0.13);
+  --status-danger: #A64343;
+  --status-danger-soft: rgba(166, 67, 67, 0.12);
+
+  --shadow-xs: 0 1px 2px rgba(69, 56, 45, 0.05);
+  --shadow-sm: 0 2px 6px rgba(69, 56, 45, 0.06);
+  --shadow-md: 0 8px 20px rgba(69, 56, 45, 0.08);
+  --shadow-lg: 0 16px 36px rgba(69, 56, 45, 0.13);
+
+  color-scheme: light;
+}
+
+/* Preferencias tipográficas del editor y lectura */
+body.reading-font-merriweather {
+  --font-editor-content: var(--font-reading);
+}
+
+body.reading-font-inter {
+  --font-editor-content: var(--font-ui);
+}
+
+body.reading-font-roboto {
+  --font-editor-content: var(--font-compat);
+}

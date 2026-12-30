@@ -1,75 +1,105 @@
-# TeoNotas 2.0 (Web / PWA)
+<div align="center">
 
-**TeoNotas 2.0** es una aplicación web progresiva (**PWA**) diseñada para tomar apuntes organizados durante reuniones, discursos, asambleas y estudio bíblico personal, con funcionamiento **100 % offline**, compatible con navegadores de escritorio, Android y **iPhone / iPad (Safari)**, sin depender de instalación nativa ni servidores externos.
+<img src="assets/icon-192.png" alt="TeoNotas Web Logo" width="88" height="88" />
 
----
+# TeoNotas 2.0 — Web & PWA
 
-## Funcionalidades principales
+**Tu cuaderno digital sereno, privado y 100 % offline para tomar apuntes en reuniones, discursos, asambleas y estudio bíblico personal.**
 
-- **Dashboard de inicio dinámico:** saludo contextual según la hora del dispositivo, fecha en español, estado real del motor local (`IndexedDB`), accesos rápidos, buscador instantáneo, estadísticas reales y notas recientes.
-- **Editor estructurado en 4 secciones:**
-  1. *Encabezado de la nota* (título, tipo de reunión o estudio, predicador/expositor, fecha, ubicación y texto bíblico principal libre).
-  2. *Desarrollo* con barra de formato (negrita, cursiva, subrayado, listas con viñetas, listas numeradas, deshacer/rehacer), preservación de cursor y sanitización segura.
-  3. *Resumen*.
-  4. *Aplicación personal*.
-  Incluye guardado automático continuo con indicador visual (`Guardando...`, `Guardado`, `Cambios pendientes`, `Error al guardar`), duplicación, favoritos y confirmación antes de eliminar o salir.
-- **Reconocimiento automático de referencias bíblicas (offline):** detecta y valida citas en español de los **66 libros** (nombres completos, variantes con o sin tilde, ordinales y abreviaturas como `Mateo 5:3`, `Salmos 23`, `1 Corintios 13:4-7`, `Mt. 5:3`, `mateo:5:3`) mediante resaltado visual interactivo sin modificar el texto guardado.
-- **Consulta bíblica oficial (TNM rev. 2019):** buscador por cita o selector por libro y capítulo, compatible con *Traducción del Nuevo Mundo (revisión de 2019)* y *Edición de estudio* mediante enlaces oficiales a `jw.org` cuando existe conexión, más historial local de consultas. No almacena ni redistribuye textos bíblicos protegidos.
-- **Mi biblioteca y organización avanzada:** carpetas con color, categorías personalizables, etiquetas múltiples, favoritos, tarjetas o filas, búsqueda instantánea insensible a mayúsculas/acentos y filtros combinables.
-- **Exportación local a PDF y Excel (`.xlsx`):** genera documentos **PDF 1.4** y libros **Excel `.xlsx`** 100 % offline en el navegador a partir de una nota, selección múltiple, carpeta, categoría o favoritas.
-- **Persistencia local e importación automática desde TeoNotas 1.0:** almacena los datos localmente en **IndexedDB** (`teonotas_v2_db`) con esquema relacional y migra de forma automática e idempotente cualquier nota previa guardada en `localStorage` (`teonotas_app_data_v3`, etc.), conservando respaldo intacto. Incluye exportación e importación JSON desde Ajustes.
-- **Diseño adaptable y temas:** temas **Claro**, **Oscuro** y **Sepia**, tipografías *Inter*, *Merriweather* y *Roboto*, navegación inferior optimizada para celulares y tabletas.
+`v2.0.0` · **Web App & PWA Instalable** · **IndexedDB Local** · **Reconocimiento de Citas Bíblicas** · **Exportación PDF y Excel**
+
+</div>
 
 ---
 
-## Stack tecnológico
+## ¿Qué es TeoNotas?
 
-- **Frontend / PWA:** HTML5, CSS3 modular (`css/tokens.css`, `base.css`, `components.css`, `layout.css`, `views.css`, `print.css`) y JavaScript ES Modules nativo (cero dependencias ni frameworks externos).
-- **Service Worker:** `sw.js` pre-cachea toda la interfaz para abrir y trabajar sin Internet.
-- **Servidor local:** `server.js` (Node.js nativo, con protección contra *directory traversal* y cabeceras de seguridad).
+**TeoNotas** es una **Aplicación Web Progresiva (PWA)** ligera construida con HTML5, CSS3 modular y JavaScript nativo (**cero frameworks y cero dependencias externas**). Funciona directamente desde el navegador en computadora, tablet, **iPhone/iPad (Safari)** y **Android**, guardando toda tu información de forma privada en tu propio dispositivo y permitiendo trabajar **sin conexión a Internet**.
 
----
-
-## Estructura del proyecto
-
-```text
-apuntes-reuniones/
-├── index.html                  # Aplicación SPA / PWA principal
-├── manifest.json               # Manifiesto PWA (iconos, nombre y colores)
-├── sw.js                       # Service Worker offline
-├── server.js                   # Servidor HTTP local (127.0.0.1:3000)
-├── iniciar.bat                 # Arranque rápido en Windows
-├── package.json                # Configuración ES Module y script start
-├── assets/                     # Iconos PNG (192x192, 512x512, apple-touch-icon)
-├── css/                        # Tokens de temas, layout responsive y componentes
-└── js/
-    ├── app.js                  # Arranque, migración y coordinación principal
-    ├── bible/                  # Catálogo (66 libros), normalizador, parser, validador y TNM
-    ├── core/                   # EventBus, repositorios, plataforma Web, sanitización y UIState
-    │   └── storage/            # Esquema IndexedDB, driver, StorageEngine y migración v1->v2
-    ├── editor/                 # Editor enriquecido y resaltado no destructivo de citas
-    ├── export/                 # Generación local offline de PDF 1.4, XLSX y ZIP
-    └── ui/                     # Vistas, biblioteca, consulta bíblica, tarjetas y modales
-```
+> [!NOTE]
+> **Versión Web pura:** este repositorio mantiene la edición **Web / PWA** (lista para hosting HTTPS como **Vercel**). La edición nativa instalable para Android (`.apk` / `.aab` con Capacitor y SQLite) se encuentra en el repositorio hermano `TeoNotas-2.0`.
 
 ---
 
-## Cómo iniciar en computadora
+## Características principales
 
-Requisitos: **Node.js** (v18 o superior recomendado). No requiere `npm install`.
+| Característica | Qué incluye |
+| :--- | :--- |
+| **Inicio inteligente** | Saludo dinámico según la hora del dispositivo, fecha en español, estado real de la base de datos local (`IndexedDB`), accesos rápidos, buscador global y estadísticas en vivo. |
+| **Editor en 4 secciones** | **1) Encabezado** (título, tipo de reunión, orador, fecha, ubicación, texto bíblico principal) · **2) Desarrollo** con barra de formato (negrita, cursiva, subrayado, listas, deshacer/rehacer) · **3) Resumen** · **4) Aplicación personal**, con **autoguardado continuo**. |
+| **Citas bíblicas automáticas** | Detecta y valida al escribir citas de los **66 libros** en español (`Mateo 5:3`, `Salmos 23`, `1 Corintios 13:4-7`, `Mt. 5:3`), resaltándolas para consultarlas con un toque y rechazando capítulos o versículos inexistentes (ej. `Mateo 50:3`). |
+| **Consulta bíblica (TNM 2019)** | Buscador directo por cita o selector por libro y capítulo enlazado a la fuente oficial **jw.org** (*Traducción del Nuevo Mundo, rev. 2019* y *Edición de estudio*), más historial local de consultas. |
+| **Mi biblioteca avanzada** | Organiza notas con **carpetas por color**, **categorías personalizables**, **etiquetas**, **favoritas**, vista en tarjetas o filas, filtros combinables y búsqueda insensible a mayúsculas y tildes. |
+| **Exportación PDF y Excel offline** | Genera documentos **PDF 1.4** y libros **Excel (`.xlsx`)** directamente en tu navegador sin subir tus notas a ningún servidor (una nota, selección múltiple, carpeta, categoría o favoritas). |
+| **Migración segura v1 → v2** | Si usabas la versión anterior de `apuntes-reuniones`, tus apuntes guardados en `localStorage` se importan automáticamente a **IndexedDB** (`teonotas_v2_db`) al abrir la app, sin perder ni duplicar datos. |
+| **3 temas y diseño adaptable** | Temas **Claro**, **Oscuro** y **Sepia**, tipografías *Inter*, *Merriweather* y *Roboto*, y barra inferior cómoda en teléfonos móviles. |
+
+---
+
+## Cómo usarla en cualquier dispositivo
+
+### 1. En iPhone / iPad (iOS Safari) y Android (PWA)
+Al abrir la URL HTTPS donde está desplegada (por ejemplo en **Vercel**):
+- **En iPhone / iPad (Safari):** toca el botón **Compartir** → **«Agregar a pantalla de inicio»**.
+- **En Android (Chrome / Edge):** toca el menú **⋮** → **«Instalar aplicación»**.
+
+Quedará instalada con su icono en tu pantalla de inicio, abrirá en pantalla completa y guardará tus apuntes localmente para trabajar sin Internet (gracias a `manifest.json`, `sw.js` e `IndexedDB`).
+
+> [!TIP]
+> **Copias de seguridad:** desde *Configuración* puedes exportar e importar respaldos en `.json`, y desde *Mi biblioteca* puedes descargar tus apuntes en **PDF** o **Excel (`.xlsx`)**.
+
+### 2. En tu computadora (servidor local sin `npm install`)
+Requiere **Node.js** (v18 o superior recomendado), sin instalar paquetes externos:
 
 ```bash
 cd apuntes-reuniones
 npm start
 ```
 
-Luego abre `http://127.0.0.1:3000` en tu navegador (en Windows también puedes hacer doble clic en `iniciar.bat`).
+Abre `http://127.0.0.1:3000` en tu navegador (en Windows también puedes ejecutar `iniciar.bat` con doble clic).
 
 ---
 
-## Instalar como PWA en iPhone / iPad (iOS Safari) y Android Web
+## Cómo comprobar el reconocimiento de citas bíblicas
 
-Al estar desplegada por **HTTPS** (por ejemplo en **Vercel**):
+1. Entra a **Nueva nota**.
+2. En **Desarrollo**, escribe por ejemplo: `Mateo 5:3, 1 Corintios 13:4-7 y Mateo 50:3`.
+3. Tras unos milisegundos:
+   - **`Mateo 5:3`** y **`1 Corintios 13:4-7`** aparecerán resaltadas con fondo suave y subrayado dorado; al tocarlas se abre la consulta oficial **TNM (jw.org)**.
+   - **`Mateo 50:3`** permanecerá como texto normal porque Mateo tiene 28 capítulos.
+4. En **Texto bíblico principal**, verás el indicador pasar a **`1 cita(s) válida(s)`** y botones interactivos debajo de *Resumen* y *Aplicación personal*.
 
-1. Abre la URL de tu despliegue en **Safari** (iPhone / iPad) y toca **Compartir → «Agregar a pantalla de inicio»** (o en Chrome Android **«Instalar aplicación»**).
-2. Funcionará como aplicación web independiente y guardará tus notas localmente en tu dispositivo (`IndexedDB`) sin necesidad de conexión.
+---
+
+<details>
+<summary><strong>Ver estructura técnica del proyecto</strong></summary>
+
+```text
+apuntes-reuniones/
+├── index.html                  # Aplicación SPA / PWA principal
+├── manifest.json               # Manifiesto PWA (iconos, nombre y colores)
+├── sw.js                       # Service Worker offline (pre-caché de 48 activos)
+├── server.js                   # Servidor HTTP local seguro (127.0.0.1:3000)
+├── iniciar.bat                 # Lanzador rápido en Windows
+├── package.json                # Módulo ES puro sin dependencias externas
+├── assets/                     # Iconos PNG (192x192, 512x512, apple-touch-icon)
+├── css/                        # Tokens de temas, base, layout responsive y componentes
+└── js/
+    ├── app.js                  # Inicialización, migración automática y coordinación
+    ├── bible/                  # Catálogo (66 libros), normalizador, parser, validador y TNM
+    ├── core/                   # EventBus, repositorios, PlatformBridge Web, sanitización y UIState
+    │   └── storage/            # Esquema IndexedDB, IndexedDBDriver, StorageEngine y MigrationService
+    ├── editor/                 # Editor enriquecido en 4 secciones y resaltado no destructivo
+    ├── export/                 # Generadores offline de PDF 1.4, XLSX y ZIP
+    └── ui/                     # Dashboard, biblioteca, lector TNM, tarjetas y modales
+```
+
+</details>
+
+---
+
+## Privacidad y seguridad
+
+- **Cero servidores de datos:** tus apuntes, carpetas y favoritos nunca salen de tu dispositivo.
+- **Protección de entrada:** sanitización segura de contenido en el editor y cabeceras de seguridad HTTP (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`) en `server.js`.
+- **Enlaces externos explícitos:** únicamente se conecta a `jw.org` cuando decides abrir una cita bíblica para leerla.
